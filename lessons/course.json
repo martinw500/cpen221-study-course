@@ -1,0 +1,143 @@
+{
+  "modules": [
+    {
+      "n": 0,
+      "title": "Java foundations",
+      "blurb": "The Java you need before Module 1: classes and objects, inheritance and interfaces, lists, maps, sets and generics. Start here if any Java feels shaky.",
+      "lessons": [
+        {
+          "id": "m0-basics",
+          "title": "Java basics"
+        },
+        {
+          "id": "m0-inheritance",
+          "title": "Inheritance and interfaces"
+        },
+        {
+          "id": "m0-collections",
+          "title": "Collections and generics"
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "title": "Types, specs and testing",
+      "blurb": "Static checking, writing and comparing specifications, exceptions, and choosing test cases. Lectures L01 to L07.",
+      "lessons": [
+        {
+          "id": "m1-types-specs",
+          "title": "Static types and specifications"
+        },
+        {
+          "id": "m1-exceptions",
+          "title": "Exceptions"
+        },
+        {
+          "id": "m1-testing",
+          "title": "Partitions and unit tests"
+        },
+        {
+          "id": "m1-designing-specs",
+          "title": "Stronger and weaker specs"
+        },
+        {
+          "id": "m1-practice",
+          "title": "Module 1 practice"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "ADTs and mutability",
+      "blurb": "Aliasing, representation exposure, abstract data types, rep invariants, abstraction functions, subtypes and equality. Lectures L08 to L11.",
+      "lessons": [
+        {
+          "id": "m2-mutability",
+          "title": "Mutability and aliasing"
+        },
+        {
+          "id": "m2-adts",
+          "title": "Abstract data types"
+        },
+        {
+          "id": "m2-ri-af",
+          "title": "Rep invariants and abstraction functions"
+        },
+        {
+          "id": "m2-subtypes",
+          "title": "Subtypes and equality"
+        },
+        {
+          "id": "m2-practice",
+          "title": "Module 2 practice"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Recursion and streams",
+      "blurb": "Recursive methods and recursive datatypes, then lambdas and map, filter, reduce. Lectures L13 to L15. Quiz 4 starts at Lambdas.",
+      "lessons": [
+        {
+          "id": "m3-recursion",
+          "title": "Recursion"
+        },
+        {
+          "id": "m3-recursive-types",
+          "title": "Recursive datatypes (IntTree)"
+        },
+        {
+          "id": "m3-lambdas",
+          "title": "Lambdas and method references"
+        },
+        {
+          "id": "m3-pipelines",
+          "title": "A pipeline waits"
+        },
+        {
+          "id": "m3-shapes",
+          "title": "filter, map, sum, findFirst"
+        },
+        {
+          "id": "m3-reduce",
+          "title": "reduce, Optional and flatMap"
+        },
+        {
+          "id": "m3-practice",
+          "title": "Module 3 practice"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Concurrency",
+      "blurb": "Threads, start versus run versus join, fork-join parallelism, then networks and shared memory. Lectures L17 to L20.",
+      "lessons": [
+        {
+          "id": "m4-threads",
+          "title": "start, run and join"
+        },
+        {
+          "id": "m4-forkjoin",
+          "title": "Fork-join"
+        },
+        {
+          "id": "m4-review",
+          "title": "Quiz 4 review"
+        },
+        {
+          "id": "m4-network",
+          "title": "Network programming"
+        },
+        {
+          "id": "m4-shared-memory",
+          "title": "Shared memory and races"
+        },
+        {
+          "id": "m4-practice",
+          "title": "Module 4 practice"
+        }
+      ]
+    }
+  ]
+}
