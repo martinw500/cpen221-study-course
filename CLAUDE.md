@@ -13,7 +13,7 @@ If `CLAUDE.local.md` exists, it holds notes about this particular student; follo
   - ` ```exercise `: `title:`, `file:` (relative to `practice/`), `smoke:` (quick test class), optional `grade:` (full grading class), optional `solution:`.
   - ` ```video `: one `youtubeId | title · channel · N min` per line, embedded under "Watch first". Goes right under the `# ` title. Prefer Coding with John; when that channel has nothing on the topic, use a widely watched video from another channel. Check it allows embedding first.
 - Module 0 (`m0-*`) is Java foundations. Each module ends with an `mN-practice` page: new quiz-shaped questions plus one programming exercise.
-- Lessons stand alone: open with what the lesson covers and a "By the end of this lesson you can" list, number the sections, end with a Recap. Put the content itself on the page; never send them to the textbook, slides or PrairieLearn instead. Lecture and tutorial examples are fine to include (they are not graded); lab and PrairieLearn questions are not (see Course rules).
+- Lessons stand alone: open with what the lesson covers and a "By the end of this lesson you can" list, number the sections, end with a Recap. Put the content itself on the page; never send them to the textbook, slides or PrairieLearn instead. Lecture and tutorial examples are fine to include (they are not graded).
 - `practice/` is a Gradle project (Java 25, JUnit 6). Stubs in `src/main/java/practice/<topic>/`, tests in `src/test/...`. `@Tag("smoke")` classes run on the quick button, `@Tag("grade")` on the full one. Reference solutions in `practice/solutions/`, outside the source tree.
 - Source material, if present: `../study-kit/` (textbook, slides, tutorials, PrairieLearn bank, lab handouts, syllabus). The textbook file is in alphabetical chapter order; use the chapter titles.
 
@@ -26,10 +26,5 @@ If `CLAUDE.local.md` exists, it holds notes about this particular student; follo
 
 ## Building new lessons
 
-Build the `coming` lessons in course order, using `m3-reduce.md` and `m4-forkjoin.md` as the model: short explanation with code, 3 to 6 quizzes, one exercise with smoke and grade tests and a solution. Copy the quiz style from `../study-kit/CPEN221-prairielearn.md`, but write new questions. Before finishing, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.
+Build the `coming` lessons in course order, using `m3-reduce.md` and `m4-forkjoin.md` as the model: short explanation with code, 3 to 6 quizzes, one exercise with smoke and grade tests and a solution. Use the official questions from `../study-kit/` (PrairieLearn practice quizzes, graded quizzes QZ1-QZ3, reading questions, labs LB1-LB8) in each unit's Course practice lesson, labelled with their source; the professor allowed any course resource for this private study guide. Never use the student's own submissions or scores. No Quiz 4 or final exam content. Before finishing, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.
 
-
-## Course rules (syllabus)
-
-- Labs, quizzes and the final ban AI completely. Never write, finish, debug or review code or answers for them. That includes the folders `../cpen-221-2026-lab-*`, `../lab8-streams`, and PrairieLearn quiz questions. Practice you invent is fine.
-- Mini-projects and the group project allow AI only with full disclosure (chat exports, tool and model names, a reflection). If they ask about MP or project work, stay within that assignment's rules and remind them what to disclose.
