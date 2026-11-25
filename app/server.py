@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
+from runner import run_check
+
 COURSE = Path(__file__).resolve().parent.parent
 PRACTICE = COURSE / "practice"
 PORT = 8221
@@ -97,9 +99,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_error(404)
         super().do_GET()
 
+    def origin_ok(self):
+        """Other websites can't drive the server: every POST/PUT must name our own origin."""
+        if self.headers.get("Origin") in ORIGINS:
+            return True
+        self.send_error(403)
+        return False
+
     def do_POST(self):
-        if self.headers.get("Origin", ORIGINS[0]) not in ORIGINS:  # other websites can't drive the server
-            return self.send_error(403)
+        if not self.origin_ok():
+            return
         req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
         if self.path == "/api/ask":
             session = req.get("session") or None
@@ -109,6 +118,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(ask_claude(str(req.get("message", ""))[:20000], session))
             except subprocess.TimeoutExpired:
                 return self.send_json({"ok": False, "error": "Claude took over 5 minutes. Try a smaller question."})
+        if self.path == "/api/check":
+            return self.send_json(run_check(str(req.get("code", "")), str(req.get("check", "")), str(req.get("mode", ""))))
         if self.path != "/api/run":
             return self.send_error(404)
         try:
