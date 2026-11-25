@@ -8,23 +8,6 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---- block parsing ----
-function parseQuiz(text) {
-  const q = [], opts = [], accept = [], why = [];
-  for (const line of text.split("\n")) {
-    let m;
-    if ((m = line.match(/^- \[( |x)\] (.*)$/))) opts.push({ text: m[2], right: m[1] === "x" });
-    else if ((m = line.match(/^= (.*)$/))) accept.push(m[1]);
-    else if ((m = line.match(/^> ?(.*)$/))) why.push(m[1]);
-    else q.push(line);
-  }
-  return { q: q.join("\n"), opts, accept, why: why.join("\n") };
-}
-function parseKV(text) {
-  return Object.fromEntries(text.split("\n").filter(l => l.includes(":")).map(l => {
-    const i = l.indexOf(":");
-    return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-  }));
-}
 const countBlocks = md => (md.match(/^```(quiz|exercise)\s*$/gm) || []).length;
 
 // ---- progress ----
@@ -42,7 +25,7 @@ function dotClass(id) {
 function renderToc(current) {
   $("#toc").innerHTML = course.modules.map(m => `
     <section class="mod"><h2>Module ${m.n}<b>${esc(m.title)}</b></h2><ol>
-      ${m.lessons.map(l => l.coming
+      ${(m.lessons || m.units.flatMap(u => u.lessons)).map(l => l.coming
         ? `<li><span><i class="dot"></i>${esc(l.title)} (coming)</span></li>`
         : `<li><a href="#/${l.id}" ${l.id === current ? 'aria-current="page"' : ""}><i class="dot ${dotClass(l.id)}"></i>${esc(l.title)}</a></li>`
       ).join("")}
@@ -57,7 +40,7 @@ function renderHome() {
     <p>Each lesson explains one idea, asks you a few questions, then hands you a Java file with failing tests. Open it in VS Code, make the tests pass, and come back here to check.</p>
     <p><a href="#/${next.id}"><b>Continue: ${esc(next.title)}</b></a></p>
     <div class="mods">${course.modules.map(m => {
-      const ls = m.lessons.filter(l => !l.coming);
+      const ls = (m.lessons || m.units.flatMap(u => u.lessons)).filter(l => !l.coming);
       const total = ls.reduce((a, l) => a + Math.max(counts[l.id], 1), 0);
       const done = ls.reduce((a, l) => a + (counts[l.id] ? lessonDone(l.id) : state.seen[l.id] ? 1 : 0), 0);
       const first = ls[0];
@@ -236,7 +219,7 @@ async function boot() {
     fetch("/lessons/course.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("/api/config").then(r => r.json()),
   ]);
-  lessons = course.modules.flatMap(m => m.lessons.filter(l => !l.coming).map(l => ({ ...l, module: m.n })));
+  lessons = flattenCourse(course);
   await Promise.all(lessons.map(async l => counts[l.id] = countBlocks(await (await fetch(`/lessons/${l.id}.md`, { cache: "no-cache" })).text())));
   const route = () => { const id = location.hash.slice(2); id ? renderLesson(id) : renderHome(); };
   window.onhashchange = route;
