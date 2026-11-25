@@ -1,6 +1,6 @@
 # CPEN 221 study course
 
-A self-paced course for UBC CPEN 221 (Software Construction, Java). Each lesson explains one idea with code, asks a few quiz questions, then gives you a Java file with failing tests to make pass. An **Ask Claude** panel on the site answers questions about the lesson you're on.
+A self-paced course for UBC CPEN 221 (Software Construction, Java). Lessons go one small step at a time. Each step explains one idea, then you write Java code in an editor on the page and it is checked right there. Quizzes and larger Gradle exercises come too. An **Ask Claude** panel on the site answers questions about the lesson you're on.
 
 These are unofficial study notes written by a student. They are not course material from UBC. Labs, quizzes and the final ban AI, so use this to learn and do graded work on your own.
 
@@ -9,8 +9,8 @@ These are unofficial study notes written by a student. They are not course mater
 You need four things:
 
 1. **Python 3**: runs the local site. macOS: `python3 --version` (install from python.org if missing). Windows: install from python.org and tick "Add to PATH".
-2. **Java 25 JDK**: runs the exercises. Install [Temurin 25](https://adoptium.net/temurin/releases/?version=25), then check that `java -version` says 25.
-3. **VS Code**: the "Open in VS Code" buttons open the exercise files in it. Install the Java extension pack when VS Code offers it.
+2. **Java 25 JDK**: checks your code on the page and runs the exercises. The server finds it through `JAVA_HOME`, your `PATH`, or the usual install folders. Install [Temurin 25](https://adoptium.net/temurin/releases/?version=25), then check that `java -version` says 25.
+3. **VS Code** (optional): coding checks and exercises have an editor on the page. The "Open in VS Code" links are there if you prefer it. Install the Java extension pack when VS Code offers it.
 4. **Claude Code** (only for the Ask Claude panel): you need a Claude Pro or Max plan, or an Anthropic API account.
    - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
    - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
@@ -34,9 +34,9 @@ Leave that terminal running while you study. Close it when you're done.
 
 ## How to use it
 
-1. Read a lesson and answer its quizzes. Stuck on one? Press **Ask Claude about this** under it.
-2. At an exercise, click **Open in VS Code**, write the code, and save.
-3. Back on the site, click **Run quick tests**. Make them green, then click **Run full grading tests**.
+1. Read a step, then do its practice: write code in the editor and press **Check**, or answer the quiz. Wrong answers show a hint or a reason. Press **Continue** for the next step. Stuck? Press **Ask Claude about this**.
+2. At a Gradle exercise, write the code in the editor on the page (or click **Open in VS Code**) and save.
+3. Click **Run quick tests**. Make them green, then click **Run full grading tests**.
 4. Stuck on an exercise? **Ask Claude for a hint** sends your latest test results to the panel. The tutor is told to give hints, not to write the answer for you.
 
 Your progress is saved in your browser. The answers are in `practice/solutions/`. Look at them after a real attempt, not before.

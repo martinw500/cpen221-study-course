@@ -6,14 +6,16 @@ If `CLAUDE.local.md` exists, it holds notes about this particular student; follo
 
 ## How the course is built
 
-- `start.command` runs `app/server.py`, which serves the site at http://localhost:8221 and runs Gradle tests when they click a button.
-- `lessons/course.json` lists modules and lessons. Lessons marked `"coming": true` are not written yet.
-- `lessons/<id>.md` is one lesson. Two custom fenced blocks become interactive:
-  - ` ```quiz `: question markdown (use `~~~java` for code inside it), then `- [ ]` / `- [x]` options (several `[x]` makes it select-all), or `= answer` lines for a typed answer (compared ignoring case and spaces). `> ` lines are the explanation shown once they get it right or give up. Every quiz needs one.
-  - ` ```exercise `: `title:`, `file:` (relative to `practice/`), `smoke:` (quick test class), optional `grade:` (full grading class), optional `solution:`.
+- `start.command` runs `app/server.py`, which serves the site at http://localhost:8221, runs Java coding checks on the page, and runs Gradle tests when they click a button. A Java 25 JDK is needed.
+- `lessons/course.json` lists modules. A module has either `lessons` (old whole-page lessons) or `units: [{title, lessons: [{id, title}]}]` (new stepped lessons, ids like `m4-threads-1`). Each unit ends with a Course practice lesson (id ending `-practice`); each rebuilt module ends with a "Module review" unit. Lessons marked `"coming": true` are not written yet.
+- `lessons/<id>.md` is one lesson. Stepped lessons use `## Step N: title` headings; steps unlock one at a time. Custom fenced blocks become interactive:
+  - ` ```code `: code written and checked on the page. Key lines `title:`, `mode:` (`method` default, `main`, `class`), `hint:` (one per line, revealed per failed check), `starter: passes`; sections `~~~starter`, `~~~check` (uses `Check.check`, `Check.capture`, `Check.repeat`), `~~~solution`; other lines are the prompt. The starter must fail and the solution pass.
+  - ` ```quiz `: question markdown (use `~~~java` for code inside it), then `- [ ]` / `- [x]` options (several `[x]` makes it select-all) with an optional ` :: reason` after a wrong option, or `= answer` lines for a typed answer (compared ignoring case and spaces) with optional `hint:` lines. `> ` lines are the explanation shown once they get it right or give up. Every quiz needs one.
+  - ` ```exercise `: a Gradle task with an embedded editor. `title:`, `file:` (relative to `practice/`), `smoke:` (quick test class), optional `grade:` (full grading class), optional `solution:`.
   - ` ```video `: one `youtubeId | title · channel · N min` per line, embedded under "Watch first". Goes right under the `# ` title. Prefer Coding with John; when that channel has nothing on the topic, use a widely watched video from another channel. Check it allows embedding first.
-- Module 0 (`m0-*`) is Java foundations. Each module ends with an `mN-practice` page: new quiz-shaped questions plus one programming exercise.
-- Lessons stand alone: open with what the lesson covers and a "By the end of this lesson you can" list, number the sections, end with a Recap. Put the content itself on the page; never send them to the textbook, slides or PrairieLearn instead. Lecture and tutorial examples are fine to include (they are not graded).
+- `python3 tools/validate.py <ids...>` checks lessons (`--no-net`, `--no-gradle` skip video and Gradle checks).
+- Module 0 (`m0-*`) is Java foundations.
+- Lessons stand alone: say what the lesson teaches, use plain beginner English, define terms when first used. Put the content itself on the page; never send them to the textbook, slides or PrairieLearn instead. Lecture and tutorial examples are fine to include (they are not graded).
 - `practice/` is a Gradle project (Java 25, JUnit 6). Stubs in `src/main/java/practice/<topic>/`, tests in `src/test/...`. `@Tag("smoke")` classes run on the quick button, `@Tag("grade")` on the full one. Reference solutions in `practice/solutions/`, outside the source tree.
 - Source material, if present: `../study-kit/` (textbook, slides, tutorials, PrairieLearn bank, lab handouts, syllabus). The textbook file is in alphabetical chapter order; use the chapter titles.
 
@@ -26,5 +28,6 @@ If `CLAUDE.local.md` exists, it holds notes about this particular student; follo
 
 ## Building new lessons
 
-Build the `coming` lessons in course order, using `m3-reduce.md` and `m4-forkjoin.md` as the model: short explanation with code, 3 to 6 quizzes, one exercise with smoke and grade tests and a solution. Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Official questions come from `../study-kit/` (PrairieLearn practice quizzes, graded quizzes QZ1-QZ3, reading questions, labs LB1-LB8) and are labelled with their source; the professor allowed any course resource for this private study guide. Never use the student's own submissions or scores. No Quiz 4 or final exam content. Before finishing, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.
+Quality bar: `docs/teaching-rubric.md` (nine criteria, every one must score 4 or higher). Per module: an outline, one model lesson, then writers (`docs/pipeline/writer.md`), `python3 tools/validate.py`, a fresh-student read (`docs/pipeline/fresh-student.md`), and an Opus review (`docs/pipeline/reviewer.md`). Design: `docs/superpowers/specs/`.
 
+Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Official questions come from `../study-kit/` (PrairieLearn practice quizzes, graded quizzes QZ1-QZ3, reading questions, labs LB1-LB8), in original wording with explanations, labelled with their source; the professor allowed any course resource for this private study guide. Never use the student's own submissions or scores. No Quiz 4 or final exam content. Before finishing a Gradle exercise, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.
