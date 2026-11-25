@@ -15,7 +15,7 @@ class Check {
     }
 
     private static void emit(boolean pass, String name, String msg) {
-        OUT.println("@@CASE\t" + (pass ? "pass" : "fail") + "\t" + esc(name) + "\t" + esc(msg));
+        OUT.println("\n@@CASE\t" + (pass ? "pass" : "fail") + "\t" + esc(name) + "\t" + esc(msg));
         OUT.flush();
     }
 
@@ -38,7 +38,7 @@ class Check {
         }
         if (t.isAlive()) {
             emit(false, name, "never finished (stopped after 3 seconds). Look for an infinite loop.");
-            OUT.println("@@END");
+            OUT.println("\n@@END");
             OUT.flush();
             Runtime.getRuntime().halt(0);
         }
@@ -72,7 +72,7 @@ class Check {
     }
 
     static void end() {
-        OUT.println("@@END");
+        OUT.println("\n@@END");
         OUT.flush();
     }
 }

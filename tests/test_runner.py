@@ -60,6 +60,24 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertIn("stopped early", r["error"])
 
+    def test_imports_hoisted_and_lines_kept(self):
+        r = run_check("import java.util.List;\nclass Box { List<Integer> v = List.of(3); }", 'Check.check("v", 3, () -> new Box().v.get(0));', "class")
+        self.assertTrue(r["ok"])
+        r = run_check("import java.util.List;\n\nstatic int f(){ return x; }", 'import java.util.*;\nCheck.check("f", 1, () -> f());', "method")
+        self.assertIn("line 3", r["compileError"])
+
+    def test_big_output_still_parsed(self):
+        r = run_check('static int f(){for(int i=0;i<3000;i++)System.out.println("xxxxxxxxxx");return 1;}', 'Check.check("f", 1, () -> f());', "method")
+        self.assertTrue(r["ok"])
+
+    def test_print_without_newline(self):
+        r = run_check('static int f(){System.out.print("x");return 1;}', 'Check.check("f", 1, () -> f());', "method")
+        self.assertTrue(r["ok"])
+
+    def test_non_ascii_message(self):
+        r = run_check('static String f(){return "caf\u00e9";}', 'Check.check("f", "x", () -> f());', "method")
+        self.assertEqual(r["cases"][0]["message"], "expected x, got caf\u00e9")
+
     def test_repeat(self):
         r = run_check("static boolean f(){return true;}", 'Check.repeat("race", 50, () -> f(), "lost an update");', "method")
         self.assertEqual(r["cases"][0]["message"], "passed 50 runs")

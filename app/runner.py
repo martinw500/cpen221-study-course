@@ -35,6 +35,7 @@ def find_java():
     except (OSError, subprocess.TimeoutExpired):
         pass
     cands += glob.glob("/Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java")
+    cands += glob.glob("/opt/homebrew/opt/openjdk*/bin/java") + glob.glob("/usr/local/opt/openjdk*/bin/java")
     cands += glob.glob(r"C:\Program Files\Eclipse Adoptium\*\bin\java.exe")
     return next((c for c in cands if c and _major(c) >= 25), None)
 
@@ -43,8 +44,23 @@ def _unesc(s):
     return re.sub(r"\\(.)", lambda m: {"t": "\t", "n": "\n"}.get(m[1], m[1]), s)
 
 
+def hoist_imports(code):
+    """Leading import lines -> (code with them blanked so line numbers hold, list of imports)."""
+    lines, imports = code.split("\n"), []
+    for i, line in enumerate(lines):
+        if line.strip().startswith("import "):
+            imports.append(line.strip())
+            lines[i] = ""
+        elif line.strip():
+            break
+    return "\n".join(lines), imports
+
+
 def build_source(code, check, mode):
     """Returns (Main.java text, number of lines before the student's first line)."""
+    code, imp1 = hoist_imports(code)
+    check, imp2 = hoist_imports(check)
+    top = " ".join(imp1 + imp2) + " "  # same line as the class so line numbers don't shift
     if mode == "method":
         head, tail = "public class Main {\n", f"\npublic static void main(String[] a) {{\n{check}\nCheck.end();\n}}\n}}\n{HARNESS}\n"
     elif mode == "main":
@@ -55,7 +71,7 @@ def build_source(code, check, mode):
         tail = ""
     else:
         raise ValueError(f"unknown mode {mode!r}")
-    return head + code + tail, head.count("\n")
+    return top + head + code + tail, head.count("\n")
 
 
 def run_check(code, check, mode):
@@ -73,20 +89,20 @@ def run_check(code, check, mode):
         (Path(tmp) / "Main.java").write_text(src, encoding="utf-8")
         try:
             # ponytail: output is capped after the run, so a huge print loop still fills memory for up to 10 s.
-            proc = subprocess.run([java, "Main.java"], cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
+            proc = subprocess.run([java, "-Dstdout.encoding=UTF-8", "Main.java"], cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
         except subprocess.TimeoutExpired:
             result["error"] = "Your program ran for over 10 seconds and was stopped. Look for an infinite loop."
             return result
-    out, err = proc.stdout[:CAP], proc.stderr[:CAP]
+    out, err = proc.stdout, proc.stderr  # parse everything, cap only what is returned
     lines = out.split("\n")
     for line in lines:
         if line.startswith("@@CASE\t"):
             _, status, name, msg = (line.split("\t", 3) + [""])[:4]
-            result["cases"].append({"name": _unesc(name), "passed": status == "pass", "message": _unesc(msg)})
+            result["cases"].append({"name": _unesc(name), "passed": status == "pass", "message": _unesc(msg)[:CAP]})
     if "@@END" in lines:
         result["ok"] = bool(result["cases"]) and all(c["passed"] for c in result["cases"])
     elif "error: compilation failed" in err:
-        result["compileError"] = re.sub(r"Main\.java:(\d+)", lambda m: f"line {int(m[1]) - offset}", err)
+        result["compileError"] = re.sub(r"Main\.java:(\d+)", lambda m: f"line {int(m[1]) - offset}", err)[:CAP]
     else:
-        result["error"] = "Your program stopped early (System.exit or a crash)." + (f"\n{err}" if err else "")
+        result["error"] = "Your program stopped early (System.exit or a crash)." + (f"\n{err[:CAP]}" if err else "")
     return result
