@@ -28,7 +28,7 @@ Success: the student can work through a lesson in one sitting without getting lo
 
 - Lessons that are the old lessons chopped into pieces with the same dense prose. The wording has to be rewritten for a beginner, not just split.
 - Quizzes that test memorised trivia instead of the idea just taught.
-- Any help with an assessment that is still open: live quizzes, the final exam, or any lab not yet submitted and graded (Lab 8 counts as open until the student says it is graded). The syllabus bans AI on labs, quizzes and the final.
+- Any help with an assessment that is still ahead: Quiz 4 while it is open, and the final exam. Past, graded material is in scope (see Official course practice).
 - Putting the student's own graded submissions into lessons.
 - A build step or npm dependency. Vendored files only, like `marked.min.js` today.
 
@@ -93,13 +93,14 @@ Multiple-choice options can carry a short reason that shows when that wrong opti
 
 ### Official course practice (the student's request)
 
-Each unit ends with a **Course practice** lesson built from the official questions on its topic, as source material in `../study-kit/`:
+The student checked with the professor in office hours: using the course's labs and quizzes to build a study guide is allowed. Each unit ends with a **Course practice** lesson built from the official questions on its topic, from `../study-kit/CPEN221-prairielearn.md` and `CPEN221-lab-handouts.md`:
 
 - **PrairieLearn practice quizzes PR1 to PR4.** These are ungraded practice, open until Dec 31, and outside the syllabus AI-ban table. The questions are included in their original wording, as the same block types (multiple choice, typed answers, and coding checks for the programming questions). Each gets a written explanation.
-- **Completed, graded labs LB1 to LB7.** Conceptual questions are included with explanations. The programming tasks become `exercise` or `code` blocks, with new reference solutions written from the handout. The student's own submissions are never used.
+- **Graded quizzes QZ1 to QZ3** and the **reading questions**: original wording, with explanations.
+- **Completed, graded labs LB1 to LB8.** Conceptual questions are included with explanations. The programming tasks become `exercise` or `code` blocks, with new reference solutions written from the handout. The student's own submissions are never used.
 - Each question is labelled with its source, for example "From PR4.2" or "From Lab 6".
 - The writers map questions to units from the PrairieLearn file's section headers and the lab handouts.
-- The validator's "matches PrairieLearn text" check is dropped, because copying these questions is now intended. The guard against open assessments stays: no LB8, and no live quiz or exam content.
+- The validator's "matches PrairieLearn text" check is dropped, because copying these questions is now intended. The guard against assessments still ahead stays: no Quiz 4 or final exam content (neither is in the study kit).
 
 ### Videos
 
@@ -126,7 +127,7 @@ A lesson ships only when every criterion scores 4 or higher.
 1. **Outline (Opus, me).** Split the module into units and lessons, with one learning goal per lesson, the source material in `../study-kit/`, the video picks, and which Gradle exercises are reused. The student sees the outline before writing starts.
 2. **Model lesson (Opus, me), once.** The first Module 4 lesson, built on the new platform. The student approves it before any fan-out. It becomes the example every writer copies.
 3. **Writers (Sonnet, in parallel; Opus for the hard units).** Hard units: shared memory and locks, rep invariants and abstraction functions, subtyping, recursive data types. Each writer gets the rubric, the model lesson, its outline entry, source pointers, and the course rules.
-4. **Validator (script, `tools/validate.py`).** Parses every lesson and checks that the block syntax is valid, that each `code` block's solution passes and its starter fails, that every quiz has an explanation, that video ids are embeddable, and that Gradle exercises' solutions pass the grading tests while their stubs fail. It also flags any content taken from Lab 8 or other open assessments.
+4. **Validator (script, `tools/validate.py`).** Parses every lesson and checks that the block syntax is valid, that each `code` block's solution passes and its starter fails, that every quiz has an explanation, that video ids are embeddable, and that Gradle exercises' solutions pass the grading tests while their stubs fail.
 5. **Fresh student (Haiku).** Takes each lesson cold and attempts every check before reading its answer. It reports where it got confused, anything used before it was taught, and wrong answers it could not recover from.
 6. **Reviewer (Opus xhigh).** Reads the lesson and the fresh-student report, scores the lesson against the rubric, and fixes anything below 4 directly. A lesson needing a rewrite goes back to step 3.
 7. **Integration (me).** Final read of the module and an update of `course.json`. The student spot-checks, then I commit. I push only when the student says to.
