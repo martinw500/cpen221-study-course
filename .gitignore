@@ -10,3 +10,4 @@ practice/build/
 practice/bin/
 .vscode/
 __pycache__/
+.playwright-mcp/

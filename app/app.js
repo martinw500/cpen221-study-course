@@ -8,7 +8,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---- block parsing ----
-const countBlocks = md => (md.match(/^```(quiz|exercise)\s*$/gm) || []).length;
+const countBlocks = md => (md.match(/^```(quiz|exercise|code)\s*$/gm) || []).length;
 
 // ---- progress ----
 function lessonDone(id) {
@@ -55,11 +55,12 @@ async function renderLesson(id) {
   const i = lessons.findIndex(l => l.id === id);
   if (i < 0) return renderHome();
   const lesson = lessons[i], md = await (await fetch(`/lessons/${id}.md`, { cache: "no-cache" })).text();
-  const quizzes = [], exercises = [];
+  const quizzes = [], exercises = [], codes = [];
   const renderer = {
     code({ text, lang }) {
       if (lang === "quiz") { quizzes.push(parseQuiz(text)); return `<div class="quiz" data-i="${quizzes.length - 1}"></div>`; }
       if (lang === "exercise") { exercises.push(parseKV(text)); return `<div class="ex" data-i="${exercises.length - 1}"></div>`; }
+      if (lang === "code") { codes.push(parseCode(text)); return `<div class="codeblock" data-i="${codes.length - 1}"></div>`; }
       if (lang === "video") return `<div class="videos"><p class="kicker">Watch first</p>${text.trim().split("\n").map(l => {
         const [vid, title] = l.split("|").map(s => s.trim());
         return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}" title="${esc(title)}" loading="lazy" allowfullscreen
@@ -75,6 +76,7 @@ async function renderLesson(id) {
     ${next ? `<a href="#/${next.id}">Next: ${esc(next.title)}</a>` : `<a href="#/">All modules</a>`}</nav></article>`;
   document.querySelectorAll(".quiz").forEach(el => mountQuiz(el, quizzes[el.dataset.i], `${id}:q${el.dataset.i}`));
   document.querySelectorAll(".ex").forEach(el => mountExercise(el, exercises[el.dataset.i], `${id}:e${el.dataset.i}`, lesson));
+  document.querySelectorAll(".codeblock").forEach(el => mountCode(el, codes[el.dataset.i], `${id}:c${el.dataset.i}`));
   document.querySelectorAll("pre code").forEach(c => hljs.highlightElement(c));
   state.seen[id] = true; save();
   renderToc(id);
@@ -94,6 +96,7 @@ function mountQuiz(el, quiz, key) {
     const mine = typed ? $("input", el).value : [...el.querySelectorAll("input:checked")].map(x => quiz.opts[+x.value].text).join("; ");
     openAsk(`About this quiz question:\n\n${quiz.q.trim()}\n${quiz.opts.map(o => "- " + o.text).join("\n")}\n\nMy answer: ${mine || "(none yet)"}\n\nI don't get `);
   };
+  let tries = 0;
   const norm = s => s.toLowerCase().replace(/\s+/g, "");
   $("button", el).onclick = () => {
     let right;
@@ -108,30 +111,98 @@ function mountQuiz(el, quiz, key) {
     }
     const v = $(".verdict", el);
     v.hidden = false;
+    let why = "", hint = "";
+    if (!right && !typed) why = quiz.opts.filter((o, j) => o.why && !o.right && el.querySelectorAll("input")[j].checked).map(o => `<p>${marked.parseInline(o.why)}</p>`).join("");
+    if (!right && typed) { tries++; hint = quiz.hints.slice(0, tries).map(h => `<p><i>Hint:</i> ${marked.parseInline(h)}</p>`).join(""); }
     v.className = "verdict " + (right ? "right" : "wrong");
     v.innerHTML = right
       ? `<strong>Correct.</strong>${marked.parse(quiz.why)}`
-      : `<strong>Not yet.</strong><p>Read the code again stage by stage, then try once more.</p><button class="quiet">Show the answer</button>`;
+      : `<strong>Not yet.</strong>${why}${hint || (why ? "" : "<p>Read the code again stage by stage, then try once more.</p>")}<button class="quiet">Show the answer</button>`;
     if (!right) $("button", v).onclick = () => {
       const ans = typed ? `<p>Answer: <code>${esc(quiz.accept[0])}</code></p>` : "";
       v.innerHTML = `<strong>Answer</strong>${ans}${marked.parse(quiz.why)}`;
       if (!typed) el.querySelectorAll("label").forEach((lab, j) => lab.classList.toggle("right", quiz.opts[j].right));
     };
+    if (!right) el.classList.add("tried");
     if (right) { state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); }
+  };
+}
+
+const cmOpts = { mode: "text/x-java", lineNumbers: true, indentUnit: 4, viewportMargin: Infinity, extraKeys: { Tab: cm => cm.replaceSelection("    ") } };
+
+function mountCode(el, b, key) {
+  el.innerHTML = `<h3>${esc(b.title)}</h3><div class="prompt">${marked.parse(b.prompt)}</div>
+    <textarea aria-label="Your code"></textarea>
+    <div class="bar"><button data-check>Check</button> <button class="quiet" data-reset>Reset</button>
+      <button class="quiet" data-sol hidden>Show solution</button></div>
+    <div class="hints"></div><div class="status"></div><ul class="results"></ul><div class="solution"></div>`;
+  el.querySelectorAll(".prompt pre code").forEach(c => hljs.highlightElement(c));
+  let saved = null; try { saved = localStorage.getItem("code:" + key); } catch {}
+  const cm = CodeMirror.fromTextArea($("textarea", el), cmOpts);
+  cm.setValue(saved ?? b.starter);
+  cm.on("change", () => { try { localStorage.setItem("code:" + key, cm.getValue()); } catch {} });
+  if (state.quiz[key]) el.classList.add("solved");
+  let fails = 0;
+  const sol = $("[data-sol]", el);
+  const showSol = () => { if (b.solution) sol.hidden = false; };
+  $("[data-reset]", el).onclick = () => cm.setValue(b.starter);
+  sol.onclick = () => {
+    $(".solution", el).innerHTML = `<pre><code class="language-java">${esc(b.solution)}</code></pre>`;
+    hljs.highlightElement($(".solution code", el));
+  };
+  $("[data-check]", el).onclick = async e => {
+    const btn = e.target, st = $(".status", el), res = $(".results", el);
+    btn.disabled = true; st.className = "status"; st.textContent = "Compiling and running…"; res.innerHTML = "";
+    let r;
+    try {
+      r = await (await fetch("/api/check", { method: "POST", body: JSON.stringify({ code: cm.getValue(), check: b.check, mode: b.mode }) })).json();
+    } catch {
+      r = { ok: false, error: "The course server is not running. Double-click start.command in the course folder." };
+    }
+    btn.disabled = false;
+    if (r.ok) {
+      st.textContent = "All checks pass."; st.classList.add("win");
+      state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); showSol();
+    } else {
+      el.classList.add("tried"); fails++;
+      st.textContent = r.error || (r.compileError ? "It did not compile." : "Not yet.");
+      if (fails >= 2) showSol();
+      $(".hints", el).innerHTML = b.hints.slice(0, fails).map(h => `<p><i>Hint:</i> ${marked.parseInline(h)}</p>`).join("");
+    }
+    if (r.compileError) res.innerHTML = `<li><pre class="err">${esc(r.compileError)}</pre></li>`;
+    else res.innerHTML = (r.cases || []).map(c => `<li class="${c.passed ? "p" : "f"}"><b>${esc(c.name)}</b>${c.message ? `<pre>${esc(c.message)}</pre>` : ""}</li>`).join("");
   };
 }
 
 function mountExercise(el, ex, key, lesson) {
   const vs = p => `vscode://file${practiceRoot}/${p}`;
   el.innerHTML = `<h3>${esc(ex.title)}</h3><div class="file">${esc(ex.file)}</div>
-    <div class="bar"><a class="vs" href="${vs(ex.file)}">Open in VS Code</a>
+    <textarea aria-label="${esc(ex.file)}"></textarea>
+    <div class="bar">
       <button data-t="test">Run quick tests</button>
       ${ex.grade ? `<button data-t="grade">Run full grading tests</button>` : ""}
+      <button class="quiet" data-reset>Reset to starter</button>
       <button class="quiet" data-copy>Ask Claude for a hint</button>
+      <a class="vs quiet-link" href="${vs(ex.file)}">Open in VS Code</a>
       ${ex.solution ? `<a class="vs sol" href="${vs(ex.solution)}" hidden style="background:transparent;border:1.5px solid #6c7f94">Compare with the solution</a>` : ""}</div>
     <div class="strip"></div><div class="status">${state.ex[key] === "done" ? "Passed before. Run again any time." : "Not run yet. The tests fail until you write the code."}</div>
     <ul class="results"></ul>`;
-  let last = "not run yet", runs = 0;
+  let last = "not run yet", runs = 0, disk = "";
+  const cm = CodeMirror.fromTextArea($("textarea", el), cmOpts);
+  const load = async () => {
+    try { const r = await (await fetch("/api/file?path=" + encodeURIComponent(ex.file))).json(); disk = r.text; cm.setValue(disk); }
+    catch { cm.setValue("// The course server is not running."); }
+  };
+  load();
+  window.addEventListener("focus", function f() {  // pick up edits made in VS Code
+    if (!el.isConnected) return window.removeEventListener("focus", f);
+    if (cm.getValue() === disk) fetch("/api/file?path=" + encodeURIComponent(ex.file)).then(r => r.json()).then(r => { if (r.text !== disk && cm.getValue() === disk) cm.setValue(disk = r.text); });
+  });
+  $("[data-reset]", el).onclick = async () => {
+    if (cm.getValue() !== disk && !confirm("Replace your code with the starter?")) return;
+    const r = await (await fetch("/api/file/reset", { method: "POST", body: JSON.stringify({ path: ex.file }) })).json();
+    if (r.ok) cm.setValue(disk = r.text);
+  };
   el.querySelectorAll("button[data-t]").forEach(b => b.onclick = async () => {
     const full = b.dataset.t === "grade";
     el.querySelectorAll("button").forEach(x => x.disabled = true);
@@ -140,12 +211,17 @@ function mountExercise(el, ex, key, lesson) {
     const classes = full ? [ex.smoke, ex.grade] : [ex.smoke];
     let r;
     try {
+      if (cm.getValue() !== disk) {
+        const w = await (await fetch("/api/file", { method: "PUT", body: JSON.stringify({ path: ex.file, text: cm.getValue() }) })).json();
+        if (w.ok) disk = cm.getValue();
+      }
       r = await (await fetch("/api/run", { method: "POST", body: JSON.stringify({ task: full ? "grade" : "test", classes }) })).json();
     } catch {
       r = { ok: false, compileError: "The course server is not running. Double-click start.command in the course folder." };
     }
     el.querySelectorAll("button").forEach(x => x.disabled = false);
     if (!r.ok) {
+      el.classList.add("tried");
       $(".strip", el).innerHTML = "";
       $(".status", el).textContent = "It did not compile. All exercises share one project, so an error in ANY exercise file (check the file name below) stops every test, like on the quiz.";
       $(".results", el).innerHTML = `<li><pre class="err">${esc(r.compileError)}</pre></li>`;
@@ -161,6 +237,7 @@ function mountExercise(el, ex, key, lesson) {
     $(".results", el).innerHTML = r.tests.map(t => `<li class="${t.passed ? "p" : "f"}"><b>${esc(t.cls.replace(/(Smoke|Grade)Test$/, ""))}: ${esc(human(t.name))}</b>
       ${t.message ? `<pre>${esc(t.message)}</pre>` : ""}</li>`).join("");
     last = r.tests.map(t => `${t.passed ? "PASS" : "FAIL"} ${t.cls}.${t.name}${t.message ? "\n  " + t.message.split("\n")[0] : ""}`).join("\n");
+    if (!all) el.classList.add("tried");
     if (all && (full || !ex.grade)) { state.ex[key] = "done"; save(); renderToc(lesson.id); }
     const sol = $(".sol", el); if (sol && (all || ++runs >= 3)) sol.hidden = false;  // peek only after a real attempt
   });

@@ -140,3 +140,21 @@ button:disabled { opacity: .5; cursor: wait; }
 #ask-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--rule); }
 #ask-form textarea { flex: 1; resize: vertical; font: 15px/1.4 var(--sans); padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; background: #fff; color: var(--ink); }
 #ask-form button { align-self: flex-end; }
+
+/* code blocks and embedded editors */
+.codeblock { margin: 32px -20px; padding: 20px 24px; border: 1.5px solid var(--rule); border-radius: 10px; font-family: var(--sans); font-size: 16px; }
+.codeblock h3 { margin: 0 0 8px; }
+.codeblock.solved { border-color: var(--pass); }
+.codeblock .bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.codeblock .status { color: var(--muted); min-height: 1.4em; }
+.codeblock .status.win { color: var(--pass); font-weight: 600; }
+.codeblock .hints { background: #f6efdc; border-radius: 8px; padding: 0 14px; }
+.codeblock .hints:empty { display: none; }
+.codeblock .results { list-style: none; padding: 0; margin: 0; }
+.codeblock .results li { padding: 6px 0; border-top: 1px solid var(--rule); }
+.codeblock .results li.p b::before { content: "✓ "; color: var(--pass); }
+.codeblock .results li.f b::before { content: "✗ "; color: var(--fail); }
+.codeblock .results pre, .codeblock pre.err { white-space: pre-wrap; background: #f8e9e6; color: var(--fail); font: 13px/1.45 var(--mono); padding: 10px 12px; border-radius: 6px; max-height: 220px; overflow: auto; border: 0; }
+.CodeMirror { height: auto; font: 14px/1.5 var(--mono); border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
+.ex .CodeMirror { margin-top: 14px; }
+.ex a.vs.quiet-link { background: transparent; border: 1.5px solid #6c7f94; }
