@@ -35,7 +35,7 @@ def split_blocks(text):
 
 
 def parse_code(text):
-    r = {"mode": "method", "starter": "", "check": "", "solution": "", "starter_passes": False}
+    r = {"mode": "method", "starter": None, "check": None, "solution": None, "starter_passes": False}
     section, buf, in_fence = None, [], False
     for line in text.split("\n"):
         if section:
@@ -70,12 +70,17 @@ def why_failed(r):
 
 
 def check_code(body):
-    c, probs = parse_code(body), []
+    c = parse_code(body)
+    probs = [f"missing ~~~{k}" for k in ("starter", "check", "solution") if c[k] is None]
+    if probs:
+        return probs
     runs = 3 if "Check.repeat" in c["solution"] + c["check"] else 1
     results = [outcome(c["solution"], c["check"], c["mode"]) for _ in range(runs)]
     r = results[0][0]
     if len({o for _, o in results}) > 1:
         probs.append("flaky: solution results differ between runs")
+    elif not r["cases"] and not (r["compileError"] or r["error"]):
+        probs.append("check has no cases")
     elif not r["ok"]:
         probs.append(f"solution does not pass: {why_failed(r)}")
     if not c["starter_passes"] and outcome(c["starter"], c["check"], c["mode"])[0]["ok"]:
@@ -150,8 +155,8 @@ def check_shape(blocks, text):
         probs.append("needs at least 1 quiz")
     if code < (code + quiz) / 2:
         probs.append("code blocks must be at least half of all checks")
-    if not re.search(r"^## Step", text, re.M):
-        probs.append("no '## Step' headings")
+    if not re.search(r"^## Step \d+:", text, re.M):
+        probs.append("no '## Step N: title' headings")
     return probs
 
 
@@ -206,8 +211,16 @@ def main(argv=None):
     bad = 0
     for i in ids:
         stepped, unit = info.get(i, (False, None))
+        path = ROOT / "lessons" / f"{i}.md"
+        if i not in info:
+            print(f"{i}: -: not in course.json")
+            bad += 1
+        if not path.exists():
+            print(f"{i}: -: lesson file not found")
+            bad += 1
+            continue
         shape = not (i.endswith("-practice") or unit == "Module review")
-        for p in validate_file(ROOT / "lessons" / f"{i}.md", stepped, a.pl_file, not a.no_net, not a.no_gradle, shape):
+        for p in validate_file(path, stepped, a.pl_file, not a.no_net, not a.no_gradle, shape):
             print(f"{i}: {p}")
             bad += 1
     if not bad:
