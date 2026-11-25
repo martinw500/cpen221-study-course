@@ -18,7 +18,7 @@
 - Each check run has a 10 s hard timeout and a 3 s per-case timeout. Output is capped at 20,000 chars.
 - Lessons: one idea each, about 10 to 15 minutes, `## Step N: ...` sections, at least 2 `code` blocks and at least 1 `quiz` block, with coding at least half of all checks. Ends with "Put it together" and a Recap.
 - Past graded material is in scope (professor OK'd a study guide). No Quiz 4 or final exam content. Use question text, never the student's own submissions or scores.
-- Official questions (PR1 to PR4, QZ1 to QZ3, reading questions, LB1 to LB8) go in a "Course practice" lesson per unit, labelled `From PR4.2` / `From Lab 6`.
+- Official questions (PR1 to PR4, QZ1 to QZ3, reading questions, LB1 to LB8) are mixed with new questions: official ones are used inside steps where they fit, and the rest go in a "Course practice" lesson per unit, labelled `From PR4.2` / `From Lab 6`.
 - A lesson ships only when every rubric criterion in `docs/teaching-rubric.md` scores 4 or higher.
 - Push to GitHub only when the student says to. The repo stays private (the professor's condition), shared only with people enrolled in CPEN 221.
 
