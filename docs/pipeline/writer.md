@@ -81,13 +81,13 @@ static int sum(int[] a) {
 
 ````
 ```quiz
-Which line prints `Hi`?
+Which line prints `Hi` and then starts a new line?
 
-- [ ] `System.out.print("Hi")` :: This one does print it, but without a newline; the question asked for ... (reason shown when picked)
+- [ ] `System.out.print("Hi")` :: `print` stops on the same line; the next output would join it.
 - [x] `System.out.println("Hi")`
 - [ ] `print("Hi")` :: Java has no bare `print`; it lives on `System.out`.
 
-> `println` prints the text and then starts a new line. ...
+> `println` prints the text and then starts a new line.
 ```
 ````
 
