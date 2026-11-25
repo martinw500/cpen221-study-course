@@ -10,6 +10,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from runner import run_check
 
@@ -19,7 +20,17 @@ PORT = 8221
 CLASS_RE = re.compile(r"^practice\.[a-z]+\.[A-Za-z0-9]+$")
 SESSION_RE = re.compile(r"^[0-9a-f-]{36}$")
 CLAUDE = shutil.which("claude") or str(Path.home() / ".local/bin/claude")  # Finder launches have a bare PATH
+BAD_PATH = {"ok": False, "error": "Bad path."}
 ORIGINS = (f"http://localhost:{PORT}", f"http://127.0.0.1:{PORT}")
+
+
+def safe_practice_path(rel, root=PRACTICE):
+    """An existing .java file inside src/main/java/practice/, or None. resolve() catches ../ and symlinks."""
+    if not rel or "\\" in rel or Path(rel).is_absolute() or not rel.endswith(".java"):
+        return None
+    base = (root / "src/main/java/practice").resolve()
+    p = (root / rel).resolve()
+    return p if p.is_file() and p.is_relative_to(base) and p != base else None
 
 
 def ask_claude(message, session):
@@ -90,7 +101,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        self.path = self.path.split("?", 1)[0]
+        url = urlsplit(self.path)
+        self.path = url.path
+        if self.path == "/api/file":
+            f = safe_practice_path(parse_qs(url.query).get("path", [""])[0])
+            if f is None:
+                return self.send_json(BAD_PATH, 400)
+            return self.send_json({"path": f.relative_to(PRACTICE.resolve()).as_posix(), "text": f.read_bytes().decode()})
         if self.path in ("/", "/index.html"):
             self.path = "/app/index.html"
         if self.path == "/api/config":
@@ -106,10 +123,33 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_error(403)
         return False
 
+    def read_json(self):
+        return json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+
+    def do_PUT(self):
+        if not self.origin_ok():
+            return
+        req = self.read_json()
+        f = safe_practice_path(str(req.get("path", ""))) if self.path == "/api/file" else None
+        if f is None:
+            return self.send_json(BAD_PATH, 400)
+        f.write_bytes(str(req.get("text", "")).encode())
+        self.send_json({"ok": True})
+
     def do_POST(self):
         if not self.origin_ok():
             return
-        req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+        req = self.read_json()
+        if self.path == "/api/file/reset":
+            rel = str(req.get("path", ""))
+            f = safe_practice_path(rel)
+            if f is None:
+                return self.send_json(BAD_PATH, 400)
+            git = subprocess.run(["git", "show", f"HEAD:practice/{rel}"], cwd=COURSE, capture_output=True)
+            if git.returncode:
+                return self.send_json({"ok": False, "error": "No saved version to reset to."}, 400)
+            f.write_bytes(git.stdout)
+            return self.send_json({"ok": True, "text": git.stdout.decode()})
         if self.path == "/api/ask":
             session = req.get("session") or None
             if session and not SESSION_RE.match(session):
