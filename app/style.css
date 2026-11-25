@@ -23,6 +23,10 @@ a { color: var(--pencil); }
 .brand { display: block; text-decoration: none; color: var(--ink); font: 700 26px/1 var(--sans); letter-spacing: -0.02em; margin-bottom: 28px; }
 .brand small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); letter-spacing: 0; margin-top: 6px; }
 .mod { margin: 0 0 22px; }
+.mod summary { cursor: pointer; }
+.mod summary h2 { display: inline-block; vertical-align: top; }
+.mod > h3 { font: 600 13px/1.3 var(--sans); color: var(--muted); margin: 10px 0 4px 8px; }
+.mod > h3 small { font-size: 12px; }
 .mod h2 { font: 600 13px/1.3 var(--sans); color: var(--muted); margin: 0 0 6px; }
 .mod h2 b { color: var(--ink); font-size: 16px; display: block; }
 .mod ol { list-style: none; margin: 0; padding: 0; }
@@ -158,3 +162,11 @@ button:disabled { opacity: .5; cursor: wait; }
 .CodeMirror { height: auto; font: 14px/1.5 var(--mono); border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
 .ex .CodeMirror { margin-top: 14px; }
 .ex a.vs.quiet-link { background: transparent; border: 1.5px solid #6c7f94; }
+
+/* step-by-step lessons */
+.step[hidden] { display: none; }
+.skip { display: none; margin-left: 8px; }
+.tried:not(.solved) .skip { display: inline-block; }
+.skipped { opacity: .65; }
+.skipped .skip { display: none !important; }
+.next-step { display: block; margin: 28px 0 0; }

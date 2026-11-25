@@ -1,18 +1,19 @@
 // CPEN 221 course page. Lessons are markdown in /lessons; ```quiz and ```exercise
 // blocks become interactive. Progress lives in localStorage.
 const KEY = "cpen221-progress";
-const state = JSON.parse(localStorage.getItem(KEY) || '{"quiz":{},"ex":{},"seen":{}}');
+const state = { quiz: {}, ex: {}, seen: {}, step: {}, skip: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-let course, practiceRoot, lessons = [], counts = {};
+let course, practiceRoot, lessons = [], counts = {}, refreshSteps = () => {};
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---- block parsing ----
-const countBlocks = md => (md.match(/^```(quiz|exercise|code)\s*$/gm) || []).length;
+const countBlocks = (md, stepped) => (md.match(stepped ? /^```(quiz|code)\s*$/gm : /^```(quiz|exercise|code)\s*$/gm) || []).length;
 
 // ---- progress ----
 function lessonDone(id) {
-  const ids = Object.keys(state.quiz).concat(Object.keys(state.ex));
+  const stepped = lessons.find(l => l.id === id).stepped;  // exercises don't block a stepped lesson
+  const ids = Object.keys(state.quiz).concat(stepped ? [] : Object.keys(state.ex));
   return ids.filter(k => k.startsWith(id + ":") && (state.quiz[k] || state.ex[k] === "done")).length;
 }
 function dotClass(id) {
@@ -23,13 +24,18 @@ function dotClass(id) {
 
 // ---- sidebar + home ----
 function renderToc(current) {
+  const cur = lessons.find(l => l.id === current);
+  const open = cur ? cur.module : (course.modules.find(m => lessons.some(l => l.module === m.n && dotClass(l.id) !== "done")) || course.modules[0]).n;
+  const item = l => l.coming
+    ? `<li><span><i class="dot"></i>${esc(l.title)} (coming)</span></li>`
+    : `<li><a href="#/${l.id}" ${l.id === current ? 'aria-current="page"' : ""}><i class="dot ${dotClass(l.id)}"></i>${esc(l.title)}</a></li>`;
   $("#toc").innerHTML = course.modules.map(m => `
-    <section class="mod"><h2>Module ${m.n}<b>${esc(m.title)}</b></h2><ol>
-      ${(m.lessons || m.units.flatMap(u => u.lessons)).map(l => l.coming
-        ? `<li><span><i class="dot"></i>${esc(l.title)} (coming)</span></li>`
-        : `<li><a href="#/${l.id}" ${l.id === current ? 'aria-current="page"' : ""}><i class="dot ${dotClass(l.id)}"></i>${esc(l.title)}</a></li>`
-      ).join("")}
-    </ol></section>`).join("");
+    <details class="mod" ${m.n === open ? "open" : ""}><summary><h2>Module ${m.n}<b>${esc(m.title)}</b></h2></summary>
+      ${(m.units || [{ lessons: m.lessons }]).map(u => {
+        const ls = u.lessons.filter(l => !l.coming);
+        return `${u.title ? `<h3>${esc(u.title)} <small>${ls.filter(l => dotClass(l.id) === "done").length}/${ls.length}</small></h3>` : ""}<ol>${u.lessons.map(item).join("")}</ol>`;
+      }).join("")}
+    </details>`).join("");
 }
 function renderHome() {
   renderToc(null);
@@ -78,9 +84,40 @@ async function renderLesson(id) {
   document.querySelectorAll(".ex").forEach(el => mountExercise(el, exercises[el.dataset.i], `${id}:e${el.dataset.i}`, lesson));
   document.querySelectorAll(".codeblock").forEach(el => mountCode(el, codes[el.dataset.i], `${id}:c${el.dataset.i}`));
   document.querySelectorAll("pre code").forEach(c => hljs.highlightElement(c));
+  refreshSteps = lesson.stepped ? mountSteps($(".sheet"), id) : () => {};
   state.seen[id] = true; save();
   renderToc(id);
   window.scrollTo(0, 0); $("#main").focus({ preventScroll: true });
+}
+
+// Stepped lessons: each h2 starts a step; later steps stay hidden until the
+// practice blocks in the current one are solved or skipped.
+function mountSteps(article, id) {
+  const steps = [];
+  for (const kid of [...article.children].filter(c => !c.matches(".pager"))) {
+    if (kid.tagName === "H2") { const sec = document.createElement("section"); sec.className = "step"; kid.before(sec); steps.push(sec); }
+    if (steps.length) steps.at(-1).append(kid);
+  }
+  const keyOf = el => `${id}:${el.classList.contains("quiz") ? "q" : "c"}${el.dataset.i}`;
+  const dealt = el => state.quiz[keyOf(el)] || state.skip[keyOf(el)];
+  article.querySelectorAll(".quiz, .codeblock").forEach(el => {
+    const btn = Object.assign(document.createElement("button"), { className: "quiet skip", textContent: "Skip" });
+    btn.onclick = () => { state.skip[keyOf(el)] = true; save(); refresh(); };
+    el.append(btn);
+  });
+  const refresh = () => {
+    const s = Math.min(state.step[id] || 0, steps.length - 1);
+    steps.forEach((sec, j) => sec.hidden = j > s);
+    article.querySelectorAll(".quiz, .codeblock").forEach(el => el.classList.toggle("skipped", !!state.skip[keyOf(el)] && !state.quiz[keyOf(el)]));
+    $(".next-step", article)?.remove();
+    if (s < steps.length - 1 && [...steps[s].querySelectorAll(".quiz, .codeblock")].every(dealt)) {
+      const btn = Object.assign(document.createElement("button"), { className: "next-step", textContent: "Continue" });
+      btn.onclick = () => { state.step[id] = s + 1; save(); refresh(); steps[s + 1].scrollIntoView({ behavior: "smooth" }); };
+      steps[s].append(btn);
+    }
+  };
+  refresh();
+  return refresh;
 }
 
 function mountQuiz(el, quiz, key) {
@@ -124,7 +161,7 @@ function mountQuiz(el, quiz, key) {
       if (!typed) el.querySelectorAll("label").forEach((lab, j) => lab.classList.toggle("right", quiz.opts[j].right));
     };
     if (!right) el.classList.add("tried");
-    if (right) { state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); }
+    if (right) { state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); refreshSteps(); }
   };
 }
 
@@ -162,7 +199,7 @@ function mountCode(el, b, key) {
     btn.disabled = false;
     if (r.ok) {
       st.textContent = "All checks pass."; st.classList.add("win");
-      state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); showSol();
+      state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); refreshSteps(); showSol();
     } else {
       el.classList.add("tried"); fails++;
       st.textContent = r.error || (r.compileError ? "It did not compile." : "Not yet.");
@@ -297,7 +334,7 @@ async function boot() {
     fetch("/api/config").then(r => r.json()),
   ]);
   lessons = flattenCourse(course);
-  await Promise.all(lessons.map(async l => counts[l.id] = countBlocks(await (await fetch(`/lessons/${l.id}.md`, { cache: "no-cache" })).text())));
+  await Promise.all(lessons.map(async l => counts[l.id] = countBlocks(await (await fetch(`/lessons/${l.id}.md`, { cache: "no-cache" })).text(), l.stepped)));
   const route = () => { const id = location.hash.slice(2); id ? renderLesson(id) : renderHome(); };
   window.onhashchange = route;
   route();
