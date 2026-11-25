@@ -93,7 +93,7 @@ Multiple-choice options can carry a short reason that shows when that wrong opti
 
 ### Official course practice (the student's request)
 
-The student checked with the professor in office hours: using the course's labs and quizzes to build a study guide is allowed. Each unit ends with a **Course practice** lesson built from the official questions on its topic, from `../study-kit/CPEN221-prairielearn.md` and `CPEN221-lab-handouts.md`:
+The student checked with the professor in office hours: any course resource may be used for this study guide, on the condition that it stays private and is not passed to anyone outside the course. So the repo stays private, and it is shared only with people already enrolled in CPEN 221 who have access to the same material. Each unit ends with a **Course practice** lesson built from the official questions on its topic, from `../study-kit/CPEN221-prairielearn.md` and `CPEN221-lab-handouts.md`:
 
 - **PrairieLearn practice quizzes PR1 to PR4.** These are ungraded practice, open until Dec 31, and outside the syllabus AI-ban table. The questions are included in their original wording, as the same block types (multiple choice, typed answers, and coding checks for the programming questions). Each gets a written explanation.
 - **Graded quizzes QZ1 to QZ3** and the **reading questions**: original wording, with explanations.

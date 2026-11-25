@@ -20,7 +20,7 @@
 - Past graded material is in scope (professor OK'd a study guide). No Quiz 4 or final exam content. Use question text, never the student's own submissions or scores.
 - Official questions (PR1 to PR4, QZ1 to QZ3, reading questions, LB1 to LB8) go in a "Course practice" lesson per unit, labelled `From PR4.2` / `From Lab 6`.
 - A lesson ships only when every rubric criterion in `docs/teaching-rubric.md` scores 4 or higher.
-- Push to GitHub only when the student says to. The repo is private.
+- Push to GitHub only when the student says to. The repo stays private (the professor's condition), shared only with people enrolled in CPEN 221.
 
 ## Review Focus
 
