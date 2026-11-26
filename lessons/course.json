@@ -112,6 +112,152 @@
       "n": 4,
       "title": "Concurrency",
       "blurb": "Threads, start versus run versus join, fork-join parallelism, then networks and shared memory. Lectures L17 to L20.",
+      "units": [
+        {
+          "title": "Threads",
+          "lessons": [
+            {
+              "id": "m4-threads-1",
+              "title": "Starting a thread"
+            },
+            {
+              "id": "m4-threads-2",
+              "title": "Waiting for a thread's result",
+              "coming": true
+            },
+            {
+              "id": "m4-threads-3",
+              "title": "Which outputs are possible?",
+              "coming": true
+            },
+            {
+              "id": "m4-threads-practice",
+              "title": "Course practice: threads",
+              "coming": true
+            }
+          ]
+        },
+        {
+          "title": "Fork-join",
+          "lessons": [
+            {
+              "id": "m4-forkjoin-1",
+              "title": "Divide and conquer with threads",
+              "coming": true
+            },
+            {
+              "id": "m4-forkjoin-2",
+              "title": "Same shape, other problems, and the traps",
+              "coming": true
+            },
+            {
+              "id": "m4-forkjoin-3",
+              "title": "Counting threads in a fork-join tree",
+              "coming": true
+            },
+            {
+              "id": "m4-forkjoin-4",
+              "title": "The ForkJoin framework",
+              "coming": true
+            },
+            {
+              "id": "m4-forkjoin-practice",
+              "title": "Course practice: fork-join",
+              "coming": true
+            }
+          ]
+        },
+        {
+          "title": "Shared memory and locks",
+          "lessons": [
+            {
+              "id": "m4-shared-1",
+              "title": "Race conditions",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-2",
+              "title": "Locks and synchronized",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-3",
+              "title": "Which lock? One lock per piece of shared data",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-4",
+              "title": "Atomicity and visibility",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-5",
+              "title": "Thread-safe parts, unsafe whole",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-6",
+              "title": "Thread-safety arguments",
+              "coming": true
+            },
+            {
+              "id": "m4-shared-practice",
+              "title": "Course practice: shared memory",
+              "coming": true
+            }
+          ]
+        },
+        {
+          "title": "Networking",
+          "lessons": [
+            {
+              "id": "m4-network-1",
+              "title": "Clients, servers and sockets",
+              "coming": true
+            },
+            {
+              "id": "m4-network-2",
+              "title": "One thread per client",
+              "coming": true
+            },
+            {
+              "id": "m4-network-3",
+              "title": "A read is not a message",
+              "coming": true
+            },
+            {
+              "id": "m4-network-4",
+              "title": "When the server goes silent",
+              "coming": true
+            },
+            {
+              "id": "m4-network-practice",
+              "title": "Course practice: networking",
+              "coming": true
+            }
+          ]
+        },
+        {
+          "title": "Module review",
+          "lessons": [
+            {
+              "id": "m4-review-1",
+              "title": "Review: threads and fork-join",
+              "coming": true
+            },
+            {
+              "id": "m4-review-2",
+              "title": "Review: shared memory and networking",
+              "coming": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": "4 (old)",
+      "title": "Concurrency (old lessons)",
+      "blurb": "Threads, start versus run versus join, fork-join parallelism, then networks and shared memory. Lectures L17 to L20.",
       "lessons": [
         {
           "id": "m4-threads",

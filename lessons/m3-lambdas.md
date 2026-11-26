@@ -13,7 +13,7 @@ Until now, methods were things you **call**. A **lambda** lets you treat a piece
 ```video
 DwtPWZn6T1A | Anonymous inner classes (what a lambda replaces) · Coding with John · 6 min
 tj5sLSFjVj4 | Lambda expressions · Coding with John · 13 min
-TiAFIIgba98 | Comparators explained · Nico is LOST · 3 min
+ZA2oNhtNk3w | Comparator vs Comparable · Telusko · 16 min
 ```
 
 A lambda is a method with no name. You write the parameters, an arrow, and the body:
