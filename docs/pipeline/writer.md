@@ -111,7 +111,7 @@ Official questions come from `../study-kit/CPEN221-prairielearn.md` and `../stud
 - Mix new questions with official ones. Write new questions to teach each step. Use an official question wherever one fits a step. The rest go in the unit's Course practice lesson.
 - Write each in original wording, as a quiz or code block, with a written explanation. Programming questions become `code` or `exercise` blocks with new reference solutions written from the question.
 - Label each with its source, for example `From PR4.2` or `From Lab 6`.
-- Never use the student's own submissions or scores (the `<details><summary>Your submission / status</summary>` blocks in the PrairieLearn file). Never use Quiz 4 or final exam content.
+- Never use the student's own submissions or scores (the `<details><summary>Your submission / status</summary>` blocks in the PrairieLearn file).
 - A unit's Course practice lesson (id ending `-practice`) has no step minimums. Each module ends with a "Module review" unit of mixed new practice (code plus questions).
 
 ## Finish

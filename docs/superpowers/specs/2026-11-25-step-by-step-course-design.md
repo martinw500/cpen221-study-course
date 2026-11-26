@@ -28,7 +28,6 @@ Success: the student can work through a lesson in one sitting without getting lo
 
 - Lessons that are the old lessons chopped into pieces with the same dense prose. The wording has to be rewritten for a beginner, not just split.
 - Quizzes that test memorised trivia instead of the idea just taught.
-- Any help with an assessment that is still ahead: Quiz 4 while it is open, and the final exam. Past, graded material is in scope (see Official course practice).
 - Putting the student's own graded submissions into lessons.
 - A build step or npm dependency. Vendored files only, like `marked.min.js` today.
 
@@ -100,7 +99,7 @@ The student checked with the professor in office hours: any course resource may 
 - **Completed, graded labs LB1 to LB8.** Conceptual questions are included with explanations. The programming tasks become `exercise` or `code` blocks, with new reference solutions written from the handout. The student's own submissions are never used.
 - Each question is labelled with its source, for example "From PR4.2" or "From Lab 6".
 - The writers map questions to units from the PrairieLearn file's section headers and the lab handouts.
-- The validator's "matches PrairieLearn text" check is dropped, because copying these questions is now intended. The guard against assessments still ahead stays: no Quiz 4 or final exam content (neither is in the study kit).
+- The validator's "matches PrairieLearn text" check is dropped, because copying these questions is now intended.
 
 ### Videos
 
