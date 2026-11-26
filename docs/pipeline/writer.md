@@ -14,7 +14,7 @@ Source material to draw from:
 
 Model lesson (copy its shape, tone and block usage; write new content, not its topic):
 
-{{MODEL_LESSON}}
+`lessons/m4-threads-1.md`
 
 Read `docs/teaching-rubric.md` first. Your lesson must score 4 or higher on every criterion.
 
@@ -24,10 +24,10 @@ File: `lessons/<id>.md`. About 10 to 15 minutes, one idea.
 
 1. `# Title`, then (if there is a video) a ```video block, then one sentence: what the student will be able to do.
 2. `## Step 1: title`, `## Step 2: title`, ... Each step: plain-words explanation (roughly 100 to 250 words), a small worked example, then practice right away. The first step may recall one thing from an earlier lesson.
-3. The last step is a "Put it together" coding task using the whole lesson. Put any ```exercise block here (the Continue button does not wait on exercises).
+3. The last step is a "Put it together" coding task using the whole lesson. Put any ```exercise block here.
 4. `## Recap`: three to five bullets.
 
-Targets: at least 2 code blocks, at least 1 quiz, code at least half of all checks. Never use a term, method or syntax before it is taught. Write for a beginner: short sentences, define each term when first used, no textbook phrasing. Put the content on the page; never send the student to the textbook, slides, PrairieLearn or VS Code instead. Rewrite source material in your own words; do not chop up old prose.
+Targets: at least 2 checks per step (more for a long step), at least 2 code blocks, at least 1 quiz, code at least half of all checks. Never use a term, method or syntax before it is taught. Write for a beginner: short sentences, define each term when first used, no textbook phrasing. Put the content on the page; never send the student to the textbook, slides, PrairieLearn or VS Code instead. Rewrite source material in your own words; do not chop up old prose.
 
 ## Block syntax
 

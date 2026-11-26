@@ -63,7 +63,7 @@ Each lesson takes about 10 to 15 minutes and teaches one idea.
 3. A final "Put it together" coding task that uses the whole lesson.
 4. Recap: three to five bullets.
 
-**Steps unlock one at a time (the student's choice).** The page shows Step 1 and its practice. When the student has tried the practice, by getting it right or by pressing Skip after an attempt, a Continue button reveals the next step below. Earlier steps stay visible so the student can scroll back. The unlocked step for each lesson is saved in localStorage. Old-format lessons are not gated.
+**All steps show at once (the student's choice, changed 2026-11-26).** Steps were first unlocked one at a time; the student wanted to jump anywhere, so nothing is gated. Each step has at least 2 checks.
 
 Targets per lesson: at least two coding checks, at least one non-coding check, and coding as at least half of all checks. Where it helps, the first step briefly recalls something from an earlier lesson.
 

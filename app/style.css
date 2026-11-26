@@ -164,9 +164,3 @@ button:disabled { opacity: .5; cursor: wait; }
 .ex a.vs.quiet-link { background: transparent; border: 1.5px solid #6c7f94; }
 
 /* step-by-step lessons */
-.step[hidden] { display: none; }
-.skip { display: none; margin-left: 8px; }
-.tried:not(.solved) .skip { display: inline-block; }
-.skipped { opacity: .65; }
-.skipped .skip { display: none !important; }
-.next-step { display: block; margin: 28px 0 0; }

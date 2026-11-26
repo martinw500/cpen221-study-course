@@ -1,9 +1,9 @@
 // CPEN 221 course page. Lessons are markdown in /lessons; ```quiz and ```exercise
 // blocks become interactive. Progress lives in localStorage.
 const KEY = "cpen221-progress";
-const state = { quiz: {}, ex: {}, seen: {}, step: {}, skip: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+const state = { quiz: {}, ex: {}, seen: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-let course, practiceRoot, lessons = [], counts = {}, refreshSteps = () => {};
+let course, practiceRoot, lessons = [], counts = {};
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -84,40 +84,9 @@ async function renderLesson(id) {
   document.querySelectorAll(".ex").forEach(el => mountExercise(el, exercises[el.dataset.i], `${id}:e${el.dataset.i}`, lesson));
   document.querySelectorAll(".codeblock").forEach(el => mountCode(el, codes[el.dataset.i], `${id}:c${el.dataset.i}`));
   document.querySelectorAll("pre code").forEach(c => hljs.highlightElement(c));
-  refreshSteps = lesson.stepped ? mountSteps($(".sheet"), id) : () => {};
   state.seen[id] = true; save();
   renderToc(id);
   window.scrollTo(0, 0); $("#main").focus({ preventScroll: true });
-}
-
-// Stepped lessons: each h2 starts a step; later steps stay hidden until the
-// practice blocks in the current one are solved or skipped.
-function mountSteps(article, id) {
-  const steps = [];
-  for (const kid of [...article.children].filter(c => !c.matches(".pager"))) {
-    if (kid.tagName === "H2") { const sec = document.createElement("section"); sec.className = "step"; kid.before(sec); steps.push(sec); }
-    if (steps.length) steps.at(-1).append(kid);
-  }
-  const keyOf = el => `${id}:${el.classList.contains("quiz") ? "q" : "c"}${el.dataset.i}`;
-  const dealt = el => state.quiz[keyOf(el)] || state.skip[keyOf(el)];
-  article.querySelectorAll(".quiz, .codeblock").forEach(el => {
-    const btn = Object.assign(document.createElement("button"), { className: "quiet skip", textContent: "Skip" });
-    btn.onclick = () => { state.skip[keyOf(el)] = true; save(); refresh(); };
-    el.append(btn);
-  });
-  const refresh = () => {
-    const s = Math.min(state.step[id] || 0, steps.length - 1);
-    steps.forEach((sec, j) => sec.hidden = j > s);
-    article.querySelectorAll(".quiz, .codeblock").forEach(el => el.classList.toggle("skipped", !!state.skip[keyOf(el)] && !state.quiz[keyOf(el)]));
-    $(".next-step", article)?.remove();
-    if (s < steps.length - 1 && [...steps[s].querySelectorAll(".quiz, .codeblock")].every(dealt)) {
-      const btn = Object.assign(document.createElement("button"), { className: "next-step", textContent: "Continue" });
-      btn.onclick = () => { state.step[id] = s + 1; save(); refresh(); steps[s + 1].scrollIntoView({ behavior: "smooth" }); };
-      steps[s].append(btn);
-    }
-  };
-  refresh();
-  return refresh;
 }
 
 function mountQuiz(el, quiz, key) {
@@ -161,7 +130,7 @@ function mountQuiz(el, quiz, key) {
       if (!typed) el.querySelectorAll("label").forEach((lab, j) => lab.classList.toggle("right", quiz.opts[j].right));
     };
     if (!right) el.classList.add("tried");
-    if (right) { state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); refreshSteps(); }
+    if (right) { state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); }
   };
 }
 
@@ -199,7 +168,7 @@ function mountCode(el, b, key) {
     btn.disabled = false;
     if (r.ok) {
       st.textContent = "All checks pass."; st.classList.add("win");
-      state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); refreshSteps(); showSol();
+      state.quiz[key] = true; el.classList.add("solved"); save(); renderToc(location.hash.slice(2)); showSol();
     } else {
       el.classList.add("tried"); fails++;
       st.textContent = r.error || (r.compileError ? "It did not compile." : "Not yet.");

@@ -31,6 +31,17 @@ Maya's program does one thing at a time. It takes 8 seconds on her old laptop, w
 > The program uses one core, and each core is about as fast as before, so it still takes about 8 seconds. Since about 2004 this is the normal case: new chips add cores, not speed. To get faster, a program has to split its work into threads that the cores can run at the same time.
 ```
 
+```quiz
+Each laptop below has 8 cores, each as fast as an old single core. Which programs finish sooner on it than on a 1-core laptop?
+
+- [x] A photo app that cuts an image into 4 parts and gives each part its own thread.
+- [ ] A program that adds up a long list one number at a time, all on the main thread. :: It does one thing at a time, so it uses one core. The other 7 sit idle, and it takes as long as before.
+- [x] A program that checks 1000 passwords by giving 125 of them to each of 8 threads.
+- [ ] A program that runs one long loop, but on a laptop with 16 cores instead of 8. :: One loop is one thing at a time. More cores only help work that has been split into threads.
+
+> Extra cores only help a program that hands them work. The photo app and the password checker split their work into threads, so several cores run at once. The two single-thread programs use one core no matter how many the laptop has.
+```
+
 ## Step 2: A thread and its job
 
 A **thread** is one line of work inside a running program. Each thread has its own **call stack**: its own list of method calls in progress, the same stack of frames you met in the Recursion lesson. So two threads can each be in the middle of a different method at the same moment. All the threads of one program share the same objects: if one thread adds to a list, the others see that same list.
@@ -43,10 +54,30 @@ The key point: **making a `Runnable` does not do the job.** It only describes it
 
 ```java
 List<String> log = new ArrayList<>();
-Runnable job = () -> log.add("done");   // describes the job; nothing happens yet
+Runnable job = () -> { log.add("done"); };   // describes the job; nothing happens yet
 System.out.println(log);                // []
 job.run();                              // now the job runs, right here
 System.out.println(log);                // [done]
+```
+
+```quiz
+What does this print?
+
+~~~java
+List<String> log = new ArrayList<>();
+Runnable job = () -> { log.add("hi"); };
+job.run();
+job.run();
+Runnable other = () -> { log.add("bye"); };
+System.out.println(log);
+~~~
+
+- [ ] `[hi]` :: A `Runnable` is not used up. Each call to `run()` does the job again, and `job.run()` is called twice.
+- [x] `[hi, hi]`
+- [ ] `[hi, hi, bye]` :: Making `other` only describes a job. Nobody calls `other.run()`, so `"bye"` is never added.
+- [ ] `[]` :: Making a `Runnable` does nothing, but here `job.run()` is called, and each call adds `"hi"`.
+
+> The job runs once per `run()` call: twice for `job`, so two `"hi"`s. `other` is made but never run, so `"bye"` never happens. A `Runnable` is a description of work; only `run()` does it.
 ```
 
 ```code
@@ -123,9 +154,26 @@ job on Thread-0
 
 Run it again and the two lines may swap. Both threads are running, and nothing decides which one prints first. (Working out every possible order is lesson 3 of this unit.)
 
+```quiz
+What can this print?
+
+~~~java
+Thread t = new Thread(() -> System.out.print("A"));
+t.start();
+System.out.print("B");
+~~~
+
+- [ ] Only `AB` :: That would need `start()` to wait for the job. It doesn't: it returns right away, so main may print `B` before the new thread gets to `A`.
+- [ ] Only `BA` :: `B` often does come first, because `start()` returns right away. But the new thread can also get going first. Nothing fixes the order.
+- [x] `AB` or `BA`
+- [ ] Only `B` :: The new thread was started, so its job does run and print `A`. It just might be before or after `B`.
+
+> `start()` hands the job to a new thread and returns right away. Now two threads are running: main is about to print `B`, and the new thread is about to print `A`. Nothing decides which goes first, so either order can show up, and a second run may give the other one.
+```
+
 ```code
 title: Count down on a new thread
-hint: Three moves: make the countdown job (a lambda with the loop inside, as in Step 2), put it in a new `Thread`, and start that thread.
+hint: Three moves: make the countdown job (a lambda with the loop inside, as in Step 2; you can paste your `countdown` method above this one and call it), put it in a new `Thread`, and start that thread.
 hint: Use `start()`, not `run()`. Calling `run()` would do the countdown on the thread that called `startCountdown`, and it would not return until the countdown was done.
 hint: You can write the lambda straight into the constructor: `Thread t = new Thread(() -> { /* the loop */ });`. Return `t` after starting it.
 Write `static Thread startCountdown(List<Integer> out, int n)`. It starts a new thread that adds `n`, `n - 1`, ..., `1` to `out`, and returns that thread. It must not wait for the countdown to finish: it should return while the new thread is still counting.
@@ -350,7 +398,12 @@ static Thread[] startShouts(String[] words, String[] out) {
 ~~~
 ```
 
-Now write one from scratch, with a bigger job for each thread.
+Now write one from scratch, with a bigger job for each thread. It uses a **2D array**: an array whose slots are themselves arrays. `int[][] grid = {{1, 2, 3}, {4, 5}};` has two rows. `grid[0]` is the row `{1, 2, 3}` and `grid[1]` is `{4, 5}`. Rows can have different lengths, and a row can even be empty (`{}`). `grid.length` is the number of rows, and a for-each loop walks one row:
+
+```java
+int total = 0;
+for (int x : grid[1]) total += x;   // 4 + 5 = 9
+```
 
 ```code
 title: Row sums, one thread per row
@@ -359,7 +412,7 @@ hint: Copy `i` into `int k = i;` and use only `k` inside the lambda. Call `start
 hint: The job needs braces, because it has a loop: add up `grid[k]` inside the lambda (as `countdown`'s loop lived inside its lambda in Step 2), then store the total in `out[k]`.
 Write `static Thread[] startRowSums(int[][] grid, int[] out)`. For each row `i` of `grid`, start one thread that adds up the numbers in `grid[i]` and stores the total in `out[i]`. Return all the threads, in row order, without waiting for them.
 
-For example, with `grid = {{1, 2, 3}, {4, 5}}`, the threads fill `out` with `{6, 9}`.
+For example, with `grid = {{1, 2, 3}, {4, 5}}`, the threads fill `out` with `{6, 9}`. An empty row sums to `0`.
 
 ~~~starter
 static Thread[] startRowSums(int[][] grid, int[] out) {

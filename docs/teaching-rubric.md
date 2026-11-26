@@ -24,8 +24,8 @@ Scale: 5 = excellent, 4 = good enough to ship, 2 = clearly weak, 1 = broken. A 3
 
 ## 4. Practice follows each step; coding is at least half the checks
 
-- 5: Every step ends with a check, mostly code written on the page. Lesson has at least 2 code blocks, at least 1 quiz, and code is at least half of all checks. The last step is a "Put it together" coding task.
-- 4: Every step has practice; coding is at least half.
+- 5: Every step has at least 2 checks, mostly code written on the page. Lesson has at least 2 code blocks, at least 1 quiz, and code is at least half of all checks. The last step is a "Put it together" coding task.
+- 4: Every step has practice, most steps have 2 or more checks; coding is at least half.
 - 2: Steps with no practice, or mostly quizzes.
 
 ## 5. Plain language for a beginner
