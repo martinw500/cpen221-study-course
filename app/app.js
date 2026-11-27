@@ -119,6 +119,7 @@ function mountQuiz(el, quiz, key) {
     v.hidden = false;
     let why = "", hint = "";
     if (!right && !typed) why = quiz.opts.filter((o, j) => o.why && !o.right && el.querySelectorAll("input")[j].checked).map(o => `<p>${marked.parseInline(o.why)}</p>`).join("");
+    if (!right && multi && quiz.opts.some((o, j) => o.right && !el.querySelectorAll("input")[j].checked)) why += "<p>At least one more option is also right. Check each one you left out.</p>";
     if (!right && typed) { tries++; hint = quiz.hints.slice(0, tries).map(h => `<p><i>Hint:</i> ${marked.parseInline(h)}</p>`).join(""); }
     v.className = "verdict " + (right ? "right" : "wrong");
     v.innerHTML = right
