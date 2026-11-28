@@ -70,7 +70,7 @@ async function renderLesson(id) {
       if (lang === "video") return `<div class="videos"><p class="kicker">Watch first</p>${text.trim().split("\n").map(l => {
         const [vid, title] = l.split("|").map(s => s.trim());
         return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}" title="${esc(title)}" loading="lazy" allowfullscreen
-          allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(title)}</figcaption></figure>`;
+          allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(title)} · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(vid)}" target="_blank" rel="noopener">watch on YouTube ↗</a></figcaption></figure>`;
       }).join("")}</div>`;
       return false;
     },
