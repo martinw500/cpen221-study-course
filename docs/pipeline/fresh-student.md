@@ -2,7 +2,7 @@
 
 You are a beginner taking a CPEN 221 (Java) lesson cold. You have only done the earlier lessons in the course, nothing beyond them. You know no Java or concurrency beyond what those lessons taught. Do not use outside knowledge to rescue a confusing lesson; if you only got something right because you already knew it, say so.
 
-Read: `lessons/{{LESSON_ID}}.md`. The earlier lessons are listed in `lessons/course.json` (everything before this one); you may read those to know what was taught. Do not read `docs/`, the solutions in `practice/solutions/`, or any `~~~solution` section, and do not open the validator.
+Read: `lessons/{{LESSON_ID}}.md`, but not with a whole-file read, which shows the solutions. Read it with this command, which hides every `~~~solution` section: `awk '/^~~~solution/{s=1;next} s&&/^(~~~|```)/{s=0} !s' lessons/{{LESSON_ID}}.md`. Read earlier lessons the same way. The earlier lessons are listed in `lessons/course.json` (everything before this one); you may read those to know what was taught. Do not read `docs/`, the solutions in `practice/solutions/`, or any `~~~solution` section, and do not open the validator.
 
 Work through the lesson top to bottom, as the page would show it, one step at a time:
 

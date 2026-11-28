@@ -4,18 +4,131 @@
       "n": 0,
       "title": "Java foundations",
       "blurb": "The Java you need before Module 1: classes and objects, inheritance and interfaces, lists, maps, sets and generics. Start here if any Java feels shaky.",
-      "lessons": [
+      "units": [
         {
-          "id": "m0-basics",
-          "title": "Java basics"
+          "title": "Java basics",
+          "lessons": [
+            {
+              "id": "m0-basics-1",
+              "title": "From source code to a running program"
+            },
+            {
+              "id": "m0-basics-2",
+              "title": "Static methods"
+            },
+            {
+              "id": "m0-basics-3",
+              "title": "Decisions and loops"
+            },
+            {
+              "id": "m0-basics-4",
+              "title": "Arrays"
+            },
+            {
+              "id": "m0-basics-5",
+              "title": "Strings and characters"
+            },
+            {
+              "id": "m0-basics-practice",
+              "title": "Course practice: Java basics"
+            }
+          ]
         },
         {
-          "id": "m0-inheritance",
-          "title": "Inheritance and interfaces"
+          "title": "Classes and objects",
+          "lessons": [
+            {
+              "id": "m0-classes-1",
+              "title": "A class defines a new type"
+            },
+            {
+              "id": "m0-classes-2",
+              "title": "Private fields, this, and choosing fields"
+            },
+            {
+              "id": "m0-classes-3",
+              "title": "static, constants and packages"
+            },
+            {
+              "id": "m0-classes-4",
+              "title": "References, null and equality"
+            },
+            {
+              "id": "m0-classes-practice",
+              "title": "Course practice: classes and objects"
+            }
+          ]
         },
         {
-          "id": "m0-collections",
-          "title": "Collections and generics"
+          "title": "Collections and generics",
+          "lessons": [
+            {
+              "id": "m0-collections-1",
+              "title": "Lists"
+            },
+            {
+              "id": "m0-collections-2",
+              "title": "Maps"
+            },
+            {
+              "id": "m0-collections-3",
+              "title": "Sets"
+            },
+            {
+              "id": "m0-collections-4",
+              "title": "Stacks, queues and choosing a collection"
+            },
+            {
+              "id": "m0-collections-5",
+              "title": "Looping over a collection, and removing safely"
+            },
+            {
+              "id": "m0-collections-6",
+              "title": "Generics"
+            },
+            {
+              "id": "m0-collections-practice",
+              "title": "Course practice: collections"
+            }
+          ]
+        },
+        {
+          "title": "Inheritance and interfaces",
+          "lessons": [
+            {
+              "id": "m0-inherit-1",
+              "title": "extends, super and Object"
+            },
+            {
+              "id": "m0-inherit-2",
+              "title": "Interfaces and abstract classes"
+            },
+            {
+              "id": "m0-inherit-3",
+              "title": "Polymorphism: compile-time and run-time types"
+            },
+            {
+              "id": "m0-inherit-4",
+              "title": "Casting, instanceof, and one-off classes"
+            },
+            {
+              "id": "m0-inherit-practice",
+              "title": "Course practice: inheritance and interfaces"
+            }
+          ]
+        },
+        {
+          "title": "Module review",
+          "lessons": [
+            {
+              "id": "m0-review-1",
+              "title": "Review: basics and classes"
+            },
+            {
+              "id": "m0-review-2",
+              "title": "Review: collections and inheritance"
+            }
+          ]
         }
       ]
     },
