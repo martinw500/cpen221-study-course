@@ -136,26 +136,111 @@
       "n": 1,
       "title": "Types, specs and testing",
       "blurb": "Static checking, writing and comparing specifications, exceptions, and choosing test cases. Lectures L01 to L07.",
-      "lessons": [
+      "units": [
         {
-          "id": "m1-types-specs",
-          "title": "Static types and specifications"
+          "title": "Specifications",
+          "lessons": [
+            {
+              "id": "m1-specs-1",
+              "title": "What the compiler checks, and what it cannot"
+            },
+            {
+              "id": "m1-specs-2",
+              "title": "A specification is a contract"
+            },
+            {
+              "id": "m1-specs-3",
+              "title": "Does this code satisfy the spec?"
+            },
+            {
+              "id": "m1-specs-4",
+              "title": "Spec conventions: null, mutation and what to leave out"
+            },
+            {
+              "id": "m1-specs-practice",
+              "title": "Course practice: specifications"
+            }
+          ]
         },
         {
-          "id": "m1-exceptions",
-          "title": "Exceptions"
+          "title": "Exceptions",
+          "lessons": [
+            {
+              "id": "m1-exc-1",
+              "title": "throw, catch and finally"
+            },
+            {
+              "id": "m1-exc-2",
+              "title": "Checked and unchecked exceptions"
+            },
+            {
+              "id": "m1-exc-3",
+              "title": "Exceptions are part of the spec"
+            },
+            {
+              "id": "m1-exc-practice",
+              "title": "Course practice: exceptions"
+            }
+          ]
         },
         {
-          "id": "m1-testing",
-          "title": "Partitions and unit tests"
+          "title": "Testing",
+          "lessons": [
+            {
+              "id": "m1-test-1",
+              "title": "Unit tests and JUnit"
+            },
+            {
+              "id": "m1-test-2",
+              "title": "Partitions and boundaries"
+            },
+            {
+              "id": "m1-test-3",
+              "title": "Black-box, glass-box and coverage"
+            },
+            {
+              "id": "m1-test-4",
+              "title": "Good tests and testable code"
+            },
+            {
+              "id": "m1-test-practice",
+              "title": "Course practice: testing"
+            }
+          ]
         },
         {
-          "id": "m1-designing-specs",
-          "title": "Stronger and weaker specs"
+          "title": "Comparing and designing specs",
+          "lessons": [
+            {
+              "id": "m1-strength-1",
+              "title": "Stronger and weaker statements"
+            },
+            {
+              "id": "m1-strength-2",
+              "title": "Stronger and weaker specs"
+            },
+            {
+              "id": "m1-strength-3",
+              "title": "Designing a good spec"
+            },
+            {
+              "id": "m1-strength-practice",
+              "title": "Course practice: comparing specs"
+            }
+          ]
         },
         {
-          "id": "m1-practice",
-          "title": "Module 1 practice"
+          "title": "Module review",
+          "lessons": [
+            {
+              "id": "m1-review-1",
+              "title": "Review: specs and exceptions"
+            },
+            {
+              "id": "m1-review-2",
+              "title": "Review: testing and spec strength"
+            }
+          ]
         }
       ]
     },
