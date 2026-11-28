@@ -18,6 +18,8 @@ ORIGIN = {"Origin": "http://localhost:8221"}
 class PathTests(unittest.TestCase):
     def test_good_path(self):
         self.assertEqual(safe_practice_path(REL), (PRACTICE / REL).resolve())
+        test_rel = "src/test/java/practice/specs/PostageTest.java"
+        self.assertEqual(safe_practice_path(test_rel), (PRACTICE / test_rel).resolve())
 
     def test_bad_paths(self):
         for rel in ["../app/server.py", "/etc/passwd", "src\\main\\..\\..\\..\\app\\server.py",

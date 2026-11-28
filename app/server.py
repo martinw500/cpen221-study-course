@@ -25,12 +25,13 @@ ORIGINS = (f"http://localhost:{PORT}", f"http://127.0.0.1:{PORT}")
 
 
 def safe_practice_path(rel, root=PRACTICE):
-    """An existing .java file inside src/main/java/practice/, or None. resolve() catches ../ and symlinks."""
+    """An existing .java file inside src/main/java/practice/ or src/test/java/practice/ (some exercises have
+    the student write tests), or None. resolve() catches ../ and symlinks."""
     if not rel or "\\" in rel or Path(rel).is_absolute() or not rel.endswith(".java"):
         return None
-    base = (root / "src/main/java/practice").resolve()
     p = (root / rel).resolve()
-    return p if p.is_file() and p.is_relative_to(base) and p != base else None
+    bases = [(root / d).resolve() for d in ("src/main/java/practice", "src/test/java/practice")]
+    return p if p.is_file() and any(p.is_relative_to(b) for b in bases) else None
 
 
 def ask_claude(message, session):
