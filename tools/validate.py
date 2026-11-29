@@ -124,6 +124,11 @@ def _gradle(cwd, grade, smoke):
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=600).returncode == 0
 
 
+def _package(java_file):
+    m = re.search(r"^package\s+([\w.]+)\s*;", java_file.read_text(), re.M)
+    return m and m.group(1)
+
+
 def check_exercise(body):
     kv = parse_kv(body)
     if not kv.get("solution"):
@@ -140,6 +145,12 @@ def check_exercise(body):
         if not src.exists():
             return [f"solution file {kv['solution']} not found"]
         shutil.copyfile(src, work / kv["file"])
+        # Multi-file exercises (an interface plus variant classes): also copy every other
+        # solution beside src whose stub sits next to the main stub and shares its package.
+        stub_dir, pkg = (work / kv["file"]).parent, _package(src)
+        for other in src.parent.glob("*.java"):
+            if other != src and (stub_dir / other.name).exists() and _package(other) == pkg:
+                shutil.copyfile(other, stub_dir / other.name)
         if not _gradle(work, grade, smoke):
             return ["solution over stub fails the tests"]
     return []
