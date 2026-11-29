@@ -377,34 +377,152 @@
       "n": 3,
       "title": "Recursion and streams",
       "blurb": "Recursive methods and recursive datatypes, then lambdas and map, filter, reduce. Lectures L13 to L15. Quiz 4 starts at Lambdas.",
-      "lessons": [
+      "units": [
         {
-          "id": "m3-recursion",
-          "title": "Recursion"
+          "title": "Recursion",
+          "lessons": [
+            {
+              "id": "m3-rec-1",
+              "title": "A method that calls itself"
+            },
+            {
+              "id": "m3-rec-2",
+              "title": "Does it stop, and is it right?"
+            },
+            {
+              "id": "m3-rec-3",
+              "title": "Too many calls, and halving the problem"
+            },
+            {
+              "id": "m3-rec-4",
+              "title": "Counting and choosing"
+            },
+            {
+              "id": "m3-rec-practice",
+              "title": "Course practice: recursion"
+            }
+          ]
         },
         {
-          "id": "m3-recursive-types",
-          "title": "Recursive datatypes (IntTree)"
+          "title": "Recursive datatypes",
+          "lessons": [
+            {
+              "id": "m3-tree-1",
+              "title": "A type defined in terms of itself"
+            },
+            {
+              "id": "m3-tree-2",
+              "title": "One method, once per variant"
+            },
+            {
+              "id": "m3-tree-3",
+              "title": "Helpers on the interface"
+            },
+            {
+              "id": "m3-tree-4",
+              "title": "Binary search trees"
+            },
+            {
+              "id": "m3-tree-5",
+              "title": "Trees with any number of children"
+            },
+            {
+              "id": "m3-tree-practice",
+              "title": "Course practice: recursive datatypes"
+            }
+          ]
         },
         {
-          "id": "m3-lambdas",
-          "title": "Lambdas and method references"
+          "title": "Lambdas",
+          "lessons": [
+            {
+              "id": "m3-fn-1",
+              "title": "Functions as values"
+            },
+            {
+              "id": "m3-fn-2",
+              "title": "Comparators and method references"
+            },
+            {
+              "id": "m3-fn-practice",
+              "title": "Course practice: lambdas"
+            }
+          ]
         },
         {
-          "id": "m3-pipelines",
-          "title": "A pipeline waits"
+          "title": "Streams",
+          "lessons": [
+            {
+              "id": "m3-stream-1",
+              "title": "From loops to pipelines"
+            },
+            {
+              "id": "m3-stream-2",
+              "title": "Numbers and absence"
+            },
+            {
+              "id": "m3-stream-3",
+              "title": "reduce"
+            },
+            {
+              "id": "m3-stream-4",
+              "title": "How a pipeline runs"
+            },
+            {
+              "id": "m3-stream-5",
+              "title": "Grouping, counting and flatMap"
+            },
+            {
+              "id": "m3-stream-practice",
+              "title": "Course practice: streams"
+            }
+          ]
         },
         {
-          "id": "m3-shapes",
-          "title": "filter, map, sum, findFirst"
+          "title": "Module review",
+          "lessons": [
+            {
+              "id": "m3-review-1",
+              "title": "Review: recursion and recursive datatypes"
+            },
+            {
+              "id": "m3-review-2",
+              "title": "Review: lambdas and streams"
+            }
+          ]
         },
         {
-          "id": "m3-reduce",
-          "title": "reduce, Optional and flatMap"
-        },
-        {
-          "id": "m3-practice",
-          "title": "Module 3 practice"
+          "title": "Old pages",
+          "lessons": [
+            {
+              "id": "m3-recursion",
+              "title": "Recursion"
+            },
+            {
+              "id": "m3-recursive-types",
+              "title": "Recursive datatypes (IntTree)"
+            },
+            {
+              "id": "m3-lambdas",
+              "title": "Lambdas and method references"
+            },
+            {
+              "id": "m3-pipelines",
+              "title": "A pipeline waits"
+            },
+            {
+              "id": "m3-shapes",
+              "title": "filter, map, sum, findFirst"
+            },
+            {
+              "id": "m3-reduce",
+              "title": "reduce, Optional and flatMap"
+            },
+            {
+              "id": "m3-practice",
+              "title": "Module 3 practice"
+            }
+          ]
         }
       ]
     },
