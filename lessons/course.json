@@ -248,26 +248,128 @@
       "n": 2,
       "title": "ADTs and mutability",
       "blurb": "Aliasing, representation exposure, abstract data types, rep invariants, abstraction functions, subtypes and equality. Lectures L08 to L11.",
-      "lessons": [
+      "units": [
         {
-          "id": "m2-mutability",
-          "title": "Mutability and aliasing"
+          "title": "Mutability and aliasing",
+          "lessons": [
+            {
+              "id": "m2-mut-1",
+              "title": "Changing an object vs. changing a variable"
+            },
+            {
+              "id": "m2-mut-2",
+              "title": "Aliasing: two names, one object"
+            },
+            {
+              "id": "m2-mut-3",
+              "title": "Copies, views and immutable classes"
+            },
+            {
+              "id": "m2-mut-practice",
+              "title": "Course practice: mutability and aliasing"
+            }
+          ]
         },
         {
-          "id": "m2-adts",
-          "title": "Abstract data types"
+          "title": "Abstract data types",
+          "lessons": [
+            {
+              "id": "m2-adt-1",
+              "title": "What an ADT is"
+            },
+            {
+              "id": "m2-adt-2",
+              "title": "Choosing a representation"
+            },
+            {
+              "id": "m2-adt-3",
+              "title": "Representation exposure"
+            },
+            {
+              "id": "m2-adt-practice",
+              "title": "Course practice: ADTs"
+            }
+          ]
         },
         {
-          "id": "m2-ri-af",
-          "title": "Rep invariants and abstraction functions"
+          "title": "Rep invariants and abstraction functions",
+          "lessons": [
+            {
+              "id": "m2-ri-1",
+              "title": "The rep invariant"
+            },
+            {
+              "id": "m2-ri-2",
+              "title": "Keeping the RI true"
+            },
+            {
+              "id": "m2-ri-3",
+              "title": "The abstraction function"
+            },
+            {
+              "id": "m2-ri-4",
+              "title": "Documenting an ADT, and the two obligations"
+            },
+            {
+              "id": "m2-ri-practice",
+              "title": "Course practice: RIs and AFs"
+            }
+          ]
         },
         {
-          "id": "m2-subtypes",
-          "title": "Subtypes and equality"
+          "title": "Subtypes",
+          "lessons": [
+            {
+              "id": "m2-sub-1",
+              "title": "True subtypes: the Liskov substitution principle"
+            },
+            {
+              "id": "m2-sub-2",
+              "title": "When \"is a\" is not a subtype"
+            },
+            {
+              "id": "m2-sub-3",
+              "title": "Generics and subtyping"
+            },
+            {
+              "id": "m2-sub-4",
+              "title": "Inheritance vs. composition"
+            },
+            {
+              "id": "m2-sub-practice",
+              "title": "Course practice: subtypes"
+            }
+          ]
         },
         {
-          "id": "m2-practice",
-          "title": "Module 2 practice"
+          "title": "Equality",
+          "lessons": [
+            {
+              "id": "m2-eq-1",
+              "title": "Writing equals"
+            },
+            {
+              "id": "m2-eq-2",
+              "title": "hashCode, and why mutable keys go wrong"
+            },
+            {
+              "id": "m2-eq-practice",
+              "title": "Course practice: equality"
+            }
+          ]
+        },
+        {
+          "title": "Module review",
+          "lessons": [
+            {
+              "id": "m2-review-1",
+              "title": "Review: mutability, ADTs, RIs and AFs"
+            },
+            {
+              "id": "m2-review-2",
+              "title": "Review: subtypes and equality"
+            }
+          ]
         }
       ]
     },
