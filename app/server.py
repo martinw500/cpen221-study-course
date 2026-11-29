@@ -34,11 +34,19 @@ def safe_practice_path(rel, root=PRACTICE):
     return p if p.is_file() and any(p.is_relative_to(b) for b in bases) else None
 
 
-def ask_claude(message, session):
+MODELS = {"sonnet", "opus", "fable", "haiku"}
+EFFORTS = {"low", "medium", "high", "xhigh", "max"}
+
+
+def ask_claude(message, session, model="", effort=""):
     """Runs Claude Code in the course folder so it uses CLAUDE.md (tutor rules). Read-only tools."""
     cmd = [CLAUDE, "-p", "--output-format", "json", "--allowedTools", "Read,Grep,Glob"]
     if session:
         cmd += ["--resume", session]
+    if model in MODELS:  # anything else falls back to the CLI default
+        cmd += ["--model", model]
+    if effort in EFFORTS:
+        cmd += ["--effort", effort]
     proc = subprocess.run(cmd, input=message, cwd=COURSE, capture_output=True, text=True, timeout=300)
     try:
         out = json.loads(proc.stdout)
@@ -156,7 +164,7 @@ class Handler(SimpleHTTPRequestHandler):
             if session and not SESSION_RE.match(session):
                 session = None
             try:
-                return self.send_json(ask_claude(str(req.get("message", ""))[:20000], session))
+                return self.send_json(ask_claude(str(req.get("message", ""))[:20000], session, str(req.get("model", "")), str(req.get("effort", ""))))
             except subprocess.TimeoutExpired:
                 return self.send_json({"ok": False, "error": "Claude took over 5 minutes. Try a smaller question."})
         if self.path == "/api/check":

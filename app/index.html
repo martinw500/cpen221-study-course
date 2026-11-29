@@ -18,6 +18,8 @@
 <button id="ask-toggle" aria-expanded="false" aria-controls="ask">Ask Claude</button>
 <aside id="ask" hidden aria-label="Ask Claude">
   <header><b>Ask Claude</b><button class="quiet" id="ask-new">New chat</button><button class="quiet" id="ask-close" aria-label="Close">×</button></header>
+  <div id="ask-opts"><label>Model <select id="ask-model"><option value="">Default</option><option>sonnet</option><option>opus</option><option>fable</option><option>haiku</option></select></label>
+    <label>Effort <select id="ask-effort"><option value="">Default</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option><option>max</option></select></label></div>
   <div id="ask-log" aria-live="polite"></div>
   <form id="ask-form"><textarea id="ask-input" rows="3" aria-label="Your question" placeholder="Ask about this lesson. Enter sends, Shift+Enter adds a line."></textarea><button>Send</button></form>
 </aside>

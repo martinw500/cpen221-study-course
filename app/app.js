@@ -181,6 +181,8 @@ function mountCode(el, b, key) {
   };
 }
 
+const exerciseSavers = new Set();  // a run saves every edited editor first (multi-file exercises share one project)
+
 function mountExercise(el, ex, key, lesson) {
   const vs = p => `vscode://file${practiceRoot}/${p}`;
   el.innerHTML = `<h3>${esc(ex.title)}</h3><div class="file">${esc(ex.file)}</div>
@@ -201,6 +203,13 @@ function mountExercise(el, ex, key, lesson) {
     catch { cm.setValue("// The course server is not running."); }
   };
   load();
+  const saveMine = async () => {
+    if (!el.isConnected) return exerciseSavers.delete(saveMine);
+    if (cm.getValue() === disk) return;
+    const w = await (await fetch("/api/file", { method: "PUT", body: JSON.stringify({ path: ex.file, text: cm.getValue() }) })).json();
+    if (w.ok) disk = cm.getValue();
+  };
+  exerciseSavers.add(saveMine);
   window.addEventListener("focus", function f() {  // pick up edits made in VS Code
     if (!el.isConnected) return window.removeEventListener("focus", f);
     if (cm.getValue() === disk) fetch("/api/file?path=" + encodeURIComponent(ex.file)).then(r => r.json()).then(r => { if (r.text !== disk && cm.getValue() === disk) cm.setValue(disk = r.text); });
@@ -218,10 +227,7 @@ function mountExercise(el, ex, key, lesson) {
     const classes = full ? [ex.smoke, ex.grade] : [ex.smoke];
     let r;
     try {
-      if (cm.getValue() !== disk) {
-        const w = await (await fetch("/api/file", { method: "PUT", body: JSON.stringify({ path: ex.file, text: cm.getValue() }) })).json();
-        if (w.ok) disk = cm.getValue();
-      }
+      for (const save of [...exerciseSavers]) await save();
       r = await (await fetch("/api/run", { method: "POST", body: JSON.stringify({ task: full ? "grade" : "test", classes }) })).json();
     } catch {
       r = { ok: false, compileError: "The course server is not running. Double-click start.command in the course folder." };
@@ -270,6 +276,10 @@ function addMsg(who, html) {
   $("#ask-log").append(d); d.scrollIntoView({ block: "end" });
   return d;
 }
+for (const id of ["ask-model", "ask-effort"]) {  // remembered across visits
+  $("#" + id).value = localStorage.getItem(id) || "";
+  $("#" + id).onchange = e => localStorage.setItem(id, e.target.value);
+}
 $("#ask-toggle").onclick = () => $("#ask").hidden ? openAsk() : closeAsk();
 $("#ask-close").onclick = closeAsk;
 $("#ask-new").onclick = () => { askSession = null; $("#ask-log").innerHTML = ""; sessionStorage.removeItem("ask-session"); sessionStorage.removeItem("ask-log"); $("#ask-input").focus(); };
@@ -285,7 +295,7 @@ $("#ask-form").onsubmit = async e => {
   const id = location.hash.slice(2);
   const where = id ? `(I'm on the course site, lesson course/lessons/${id}.md.)\n\n` : "(I'm on the course site home page.)\n\n";
   try {
-    const r = await (await fetch("/api/ask", { method: "POST", body: JSON.stringify({ message: where + text, session: askSession }) })).json();
+    const r = await (await fetch("/api/ask", { method: "POST", body: JSON.stringify({ message: where + text, session: askSession, model: $("#ask-model").value, effort: $("#ask-effort").value }) })).json();
     if (r.session) sessionStorage.setItem("ask-session", askSession = r.session);
     wait.innerHTML = r.ok ? marked.parse(r.reply) : `<p class="err">${esc(r.error || "Claude did not answer.")}</p>`;
   } catch {
