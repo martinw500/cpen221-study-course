@@ -479,6 +479,19 @@
           ]
         },
         {
+          "title": "How a Java program runs",
+          "lessons": [
+            {
+              "id": "m3-run-1",
+              "title": "Frames, objects and stack traces"
+            },
+            {
+              "id": "m3-run-practice",
+              "title": "Course practice: how a Java program runs"
+            }
+          ]
+        },
+        {
           "title": "Module review",
           "lessons": [
             {
