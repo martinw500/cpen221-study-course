@@ -6,7 +6,7 @@ By the end of this lesson you can trace a recursive method to see whether it sto
 
 Two checks you can run on any recursive method before you trust it:
 
-- **Does it stop?** Every call must move toward the base case. If the input can skip over the base case, the calls never end and Java throws a `StackOverflowError` ([The call stack](#/m3-rec-1)).
+- **Does it stop?** Every call must move toward the base case. If the input can skip over the base case, the calls never end and Java throws a `StackOverflowError` ([Does it stop, and is it right?](#/m3-rec-2)).
 - **When does the work happen?** Code before the recursive call runs on the way down. Code after it runs on the way back up, in the opposite order of the calls.
 
 ```quiz
@@ -104,12 +104,12 @@ record Chain(int value, Chain next) { }
 
 Why can no program ever build a `Chain`?
 
-- [ ] Because a record cannot contain a field of its own type. :: It can. A recursive type is allowed to refer to itself, as `Link` did in the first lesson of this unit. The problem is not the field.
+- [ ] Because a record cannot contain a field of its own type. :: It can. A recursive type is allowed to refer to itself, as `Link` did in [A type defined in terms of itself](#/m3-tree-1). The problem is not the field.
 - [x] Because to build a `Chain` you must already have a `Chain` to pass as `next`, and there is no variant that ends the chain.
 - [ ] Because `value` is an `int`, and `int` cannot be used with recursion. :: The `int` has nothing to do with it. The same problem would happen with any other field type.
 - [ ] Because `Chain` needs a `toString` method first. :: No method is needed to create an object. The missing piece is a way to stop.
 
-> Every `Chain` needs a smaller `Chain` first, and that one needs another, so the first one can never be made. The fix is the one from the first lesson of this unit: make `Chain` an interface with two variants, a `Link` that holds the next `Chain` and an `End` that holds none, as the tree had its `EmptyTree`. Then `new Link(1, new End())` can be built, and `End` is where every operation stops.
+> Every `Chain` needs a smaller `Chain` first, and that one needs another, so the first one can never be made. The fix is the one from [A type defined in terms of itself](#/m3-tree-1): make `Chain` an interface with two variants, a `Link` that holds the next `Chain` and an `End` that holds none, as the tree had its `EmptyTree`. Then `new Link(1, new End())` can be built, and `End` is where every operation stops.
 ```
 
 Now an operation that needs a helper. Here is the tree type you know, with a new question: how many nodes have a value equal to their depth? Depth is how far a node is from the root, so the root has depth 0, its children depth 1, and so on.
@@ -218,7 +218,7 @@ A binary search tree (BST) has a global rule: every value in the left subtree is
 ```
 
 ```quiz
-Is this tree a BST? Check it with `isBstBetween(lo, hi)`, starting at the root with no bounds. When the call reaches the node `25`, what are `lo` and `hi`? Write them as `lo, hi`.
+You check whether this tree is a BST with `isBstBetween(lo, hi)`, starting at the root with no bounds. When the call reaches the node `25`, what are `lo` and `hi`? Write them as `lo, hi`.
 
 = 10, 20
 = (10, 20)
@@ -321,12 +321,30 @@ A file system is a tree with any number of children. A `Doc` is a file with a si
 - `pathTo(target)` lists the names from this item down to `target`, or is empty if `target` is not there.
 - `namesUnique()` is true if no name appears twice anywhere in the tree. It is a global rule, so you will want a helper on `Item`, declared in the interface.
 
+The exercise has three files, one editor each: `Doc.java`, `Folder.java`, and `Item.java` for your helper. Every Run button saves all three editors and runs the same tests on all of them.
+
 ```exercise
-title: Folder tree: totalSize, pathTo, namesUnique
+title: Folder tree (1 of 3): Doc.java
+file: src/main/java/practice/recursion/Doc.java
+smoke: practice.recursion.ItemSmokeTest
+grade: practice.recursion.ItemGradeTest
+solution: solutions/Doc.java
+```
+
+```exercise
+title: Folder tree (2 of 3): Folder.java
 file: src/main/java/practice/recursion/Folder.java
 smoke: practice.recursion.ItemSmokeTest
 grade: practice.recursion.ItemGradeTest
 solution: solutions/Folder.java
+```
+
+```exercise
+title: Folder tree (3 of 3): Item.java, for your helper
+file: src/main/java/practice/recursion/Item.java
+smoke: practice.recursion.ItemSmokeTest
+grade: practice.recursion.ItemGradeTest
+solution: solutions/Item.java
 ```
 
 ## Recap

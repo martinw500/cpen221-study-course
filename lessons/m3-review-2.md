@@ -230,7 +230,7 @@ The last task is six methods on a music app's `Track` class. It has the same rul
 
 *From PR4.4.* That question uses a `Flight` class. Here the class is `Track`. The rules mean each method is one pipeline: `return tracks.stream()...;`. If you reach for a `for` loop or a variable such as `int total = 0;`, look for the stage that does the same job: `filter`, `map`, `mapToInt`, `sum`, `reduce`, `distinct`, `flatMap`.
 
-Two pointers. `mostPlayedTitle` picks a winner with `reduce`, then `map`, and a tie goes to the later track. `featuredInGenre` needs `flatMap`, since each track has a list of featured artists.
+Two tips. `mostPlayedTitle` picks a winner with `reduce`, then `map`, and a tie goes to the later track. `featuredInGenre` needs `flatMap`, since each track has a list of featured artists.
 
 ```exercise
 title: Six track methods, quiz rules

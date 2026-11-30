@@ -1,6 +1,6 @@
 # Course practice: how a Java program runs
 
-This page turns the five "Try the Model" problems at the end of the textbook chapter *How a Java Program Runs* into checks, then adds one new question. The textbook asks each problem in its own words, quoted at the top of each section. The checks under the quotes are new, since the book's problems ask you to draw or explain, and a page can't mark that. Use this page after [Frames, objects and stack traces](#/m3-run-1).
+This page turns the five "Try the Model" problems at the end of the textbook chapter *How a Java Program Runs* into checks, then adds two new checks. The textbook asks each problem in its own words, quoted at the top of each section. The checks under the quotes are new, since the book's problems ask you to draw or explain, and a page can't mark that. Use this page after [Frames, objects and stack traces](#/m3-run-1).
 
 ## Based on the textbook: draw the stack
 
@@ -200,4 +200,34 @@ hint: There are four `fact` frames. The top one has `n = -1`, from the message.
 hint: Each frame below has an `n` that is 2 bigger than the one above it, because each call passes `n - 2`.
 
 > The four `fact` frames hold, from the top: `-1`, `1`, `3`, `5`. Each was called with `n - 2` by the one below it, and the bottom one was called by `main`, so `main` passed `5`. The bug: stepping by 2 from an odd number jumps over the base case `0`. The `n < 0` check made it fail with a clear message instead of a `StackOverflowError`.
+```
+
+```code
+title: Fix fact
+hint: The trace shows `n` going 5, 3, 1, -1. Which line makes it jump by 2?
+hint: The factorial of `n` is `n` times the factorial of `n - 1`.
+hint: `return n * fact(n - 1);`
+`fact(n)` is meant to return the factorial of `n`: `fact(5)` is `5 * 4 * 3 * 2 * 1 = 120`, and `fact(0)` is `1`. Use the trace above to find the bug and fix it. Keep the check that throws for a negative `n`.
+
+~~~starter
+static long fact(int n) {
+    if (n < 0) throw new IllegalArgumentException("n must not be negative: " + n);
+    if (n == 0) return 1;
+    return n * fact(n - 2);
+}
+~~~
+~~~check
+Check.check("fact(0)", 1L, () -> fact(0));
+Check.check("fact(1)", 1L, () -> fact(1));
+Check.check("fact(5)", 120L, () -> fact(5));
+Check.check("fact(6)", 720L, () -> fact(6));
+Check.check("fact(-1) still throws", "IllegalArgumentException", () -> { try { return "returns " + fact(-1); } catch (Exception e) { return e.getClass().getSimpleName(); } });
+~~~
+~~~solution
+static long fact(int n) {
+    if (n < 0) throw new IllegalArgumentException("n must not be negative: " + n);
+    if (n == 0) return 1;
+    return n * fact(n - 1);
+}
+~~~
 ```

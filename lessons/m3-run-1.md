@@ -6,7 +6,14 @@
 
 By the end of this lesson you can draw the frames of a running program together with the objects they point to, read a stack trace to find which method holds the bug, and check a value in the method that first receives it, so a failure shows up close to its cause.
 
-You have seen each piece before: every call gets a **frame** on the call stack ([A method that calls itself](#/m3-rec-1)), an uncaught exception leaves each method on its way up ([throw, catch and finally](#/m1-exc-1)), and a parameter holds an arrow to the caller's object, not a copy of it ([Changing an object vs. changing a variable](#/m2-mut-1)). This lesson puts them into one picture and uses it to debug.
+You have seen each piece before:
+
+- `javac` turns your code into bytecode, and the **JVM** (Java Virtual Machine) runs it ([From source code to a running program](#/m0-basics-1)). The JVM keeps track of every call while the program runs.
+- Every call gets a **frame** on the call stack ([A method that calls itself](#/m3-rec-1)).
+- An uncaught exception leaves each method on its way up and ends with a stack trace ([throw, catch and finally](#/m1-exc-1)).
+- A parameter holds an arrow to the caller's object, not a copy of it ([Changing an object vs. changing a variable](#/m2-mut-1)).
+
+This lesson puts them into one picture and uses it to debug.
 
 ## Step 1: Frames and objects in one picture
 
@@ -32,7 +39,7 @@ top     | twice           value = 20                  |
 bottom  | main            answer  = not assigned yet  |
 ```
 
-Each frame has its **own** `value`. `doubled` gets its value only after `twice` returns `40`.
+Each frame has its **own** `value`. `doubled` gets its value only after `twice` returns `40`. (Module 4 runs several parts of a program at the same time, each called a **thread**, and each thread gets a stack of its own.)
 
 Frames keep variables apart, but not objects. A local variable of an object type holds an arrow to an object. Two variables, in one frame or in two, can point at the same object:
 
@@ -328,7 +335,7 @@ People say "stack overflow" for two different things, and a third failure is eas
 
 - **`StackOverflowError`**: too many frames, usually recursion that never reaches its base case. Java notices the stack is full and throws.
 - **`ArrayIndexOutOfBoundsException`**: Java checks every array index. `data[8]` on an array of length 8 throws right away instead of touching memory past the end.
-- **A native stack buffer overflow**: in languages like C, there is no such check. Writing past the end of an array can quietly change whatever sits next to it in memory, even data that controls where the program jumps next. Attackers use this.
+- **A native stack buffer overflow**: *native* code is compiled straight to the computer's machine code, as C and C++ are. These languages have no such check. Writing past the end of an array can quietly change whatever sits next to it in memory, even data that controls where the program jumps next. Attackers use this.
 
 Java's checks turn a silent memory error into a named exception at the exact bad line. That is the "fail near the cause" idea again, built into the language.
 
