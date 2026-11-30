@@ -490,39 +490,6 @@
               "title": "Review: lambdas and streams"
             }
           ]
-        },
-        {
-          "title": "Old pages",
-          "lessons": [
-            {
-              "id": "m3-recursion",
-              "title": "Recursion"
-            },
-            {
-              "id": "m3-recursive-types",
-              "title": "Recursive datatypes (IntTree)"
-            },
-            {
-              "id": "m3-lambdas",
-              "title": "Lambdas and method references"
-            },
-            {
-              "id": "m3-pipelines",
-              "title": "A pipeline waits"
-            },
-            {
-              "id": "m3-shapes",
-              "title": "filter, map, sum, findFirst"
-            },
-            {
-              "id": "m3-reduce",
-              "title": "reduce, Optional and flatMap"
-            },
-            {
-              "id": "m3-practice",
-              "title": "Module 3 practice"
-            }
-          ]
         }
       ]
     },

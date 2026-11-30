@@ -109,7 +109,7 @@ Why can no program ever build a `Chain`?
 - [ ] Because `value` is an `int`, and `int` cannot be used with recursion. :: The `int` has nothing to do with it. The same problem would happen with any other field type.
 - [ ] Because `Chain` needs a `toString` method first. :: No method is needed to create an object. The missing piece is a way to stop.
 
-> Every `Chain` needs a smaller `Chain` first, and that one needs another, so the first one can never be made. The fix is to add a variant with no `Chain` inside: an `EmptyChain`, as the tree had its `EmptyTree`. Then `new Chain(1, EmptyChain.get())` is possible, and the empty one is where every operation stops.
+> Every `Chain` needs a smaller `Chain` first, and that one needs another, so the first one can never be made. The fix is the one from the first lesson of this unit: make `Chain` an interface with two variants, a `Link` that holds the next `Chain` and an `End` that holds none, as the tree had its `EmptyTree`. Then `new Link(1, new End())` can be built, and `End` is where every operation stops.
 ```
 
 Now an operation that needs a helper. Here is the tree type you know, with a new question: how many nodes have a value equal to their depth? Depth is how far a node is from the root, so the root has depth 0, its children depth 1, and so on.
@@ -128,7 +128,7 @@ A node cannot know its depth by itself. So the operation needs a helper with an 
 mode: class
 title: Nodes whose value equals their depth
 hint: Press Check and read the error. `left` has type `Tree`, so `Tree` must declare the helper: `int countMatchingDepth(int d);`
-hint: `Empty` has no nodes: its version of both methods returns `0`. `Node`'s helper must be `public`.
+hint: `Empty` has no nodes: its version of both methods returns `0`. Both new helpers must be `public`, because every method declared in an interface is public.
 hint: In `Node`: `int here = (value == d) ? 1 : 0;` then `return here + left.countMatchingDepth(d + 1) + right.countMatchingDepth(d + 1);`
 This code does not compile yet. Declare the helper, write it in both classes, and make `Node.countMatchingDepth()` start it at depth 0. The method returns how many nodes have a `value` equal to their depth.
 
@@ -277,6 +277,9 @@ Check.check("countBetween(9, 9)", 0, () -> t.countBetween(9, 9));
 Check.check("countBetween(14, 14)", 1, () -> t.countBetween(14, 14));
 Check.check("countBetween(11, 20)", 2, () -> t.countBetween(11, 20));
 Check.check("empty tree", 0, () -> E.countBetween(0, 10));
+Bst noLook = (lo, hi) -> { throw new IllegalStateException("searched a subtree that the BST rule says cannot hold a value in the range"); };
+Check.check("5 with range [6, 20] skips its left subtree", 0, () -> new Node(5, noLook, E).countBetween(6, 20));
+Check.check("5 with range [1, 4] skips its right subtree", 0, () -> new Node(5, E, noLook).countBetween(1, 4));
 ~~~
 ~~~solution
 interface Bst {
@@ -314,9 +317,9 @@ final class Node implements Bst {
 
 A file system is a tree with any number of children. A `Doc` is a file with a size. A `Folder` has a name and a list of children, each a whole `Item`. A folder with no children is where the recursion stops. Fill in `Doc` and `Folder`:
 
-- `totalSize()` adds up the size of every `Doc` inside. A folder itself has size 0.
+- `totalSize()` adds up the size of every `Doc` inside. A folder itself has size 0. Sizes can pass the `int` limit, so it returns a `long`.
 - `pathTo(target)` lists the names from this item down to `target`, or is empty if `target` is not there.
-- `namesUnique()` is true if no name appears twice anywhere in the tree. It is a global rule, so you will want a helper on `Item`, declared in the interface. Sizes can pass the `int` limit.
+- `namesUnique()` is true if no name appears twice anywhere in the tree. It is a global rule, so you will want a helper on `Item`, declared in the interface.
 
 ```exercise
 title: Folder tree: totalSize, pathTo, namesUnique
