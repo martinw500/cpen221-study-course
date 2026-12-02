@@ -1,0 +1,3 @@
+# Windows Git would otherwise turn the lessons and Java files into CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf

@@ -36,7 +36,7 @@ Success: the student can work through a lesson in one sitting without getting lo
 - Stack stays as it is: Python stdlib server (`app/server.py`), vanilla JS (`app/app.js`), Markdown lessons with custom fenced blocks, and the Gradle project in `practice/` (Java 25, JUnit 6).
 - The site must work on macOS and Windows (the friend's machine is unknown).
 - The server binds to 127.0.0.1 and rejects foreign `Origin` headers. New endpoints must do the same.
-- Course AI rules apply to everything the agents write (see Anti-goals). The repo is private (changed 2026-11-25) because lessons now include official course questions.
+- Course AI rules apply to everything the agents write (see Anti-goals). The repo was private from 2026-11-25 because lessons include official course questions. Changed 2026-12-02: the professor asked for it to be public.
 
 ## Approaches considered
 
@@ -92,7 +92,7 @@ Multiple-choice options can carry a short reason that shows when that wrong opti
 
 ### Official course practice (the student's request)
 
-The student checked with the professor in office hours: any course resource may be used for this study guide, on the condition that it stays private and is not passed to anyone outside the course. So the repo stays private, and it is shared only with people already enrolled in CPEN 221 who have access to the same material. Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Each unit ends with a **Course practice** lesson built from the official questions on its topic, from `../study-kit/CPEN221-prairielearn.md` and `CPEN221-lab-handouts.md`:
+The student checked with the professor in office hours: any course resource may be used for this study guide. At first the condition was that it stay private to the course. Changed 2026-12-02: the professor asked for the repo to be public so it can be posted on Piazza. Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Each unit ends with a **Course practice** lesson built from the official questions on its topic, from `../study-kit/CPEN221-prairielearn.md` and `CPEN221-lab-handouts.md`:
 
 - **PrairieLearn practice quizzes PR1 to PR4.** These are ungraded practice, open until Dec 31, and outside the syllabus AI-ban table. The questions are included in their original wording, as the same block types (multiple choice, typed answers, and coding checks for the programming questions). Each gets a written explanation.
 - **Graded quizzes QZ1 to QZ3** and the **reading questions**: original wording, with explanations.

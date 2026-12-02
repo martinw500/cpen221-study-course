@@ -1,6 +1,6 @@
 # Writer prompt
 
-You are writing CPEN 221 (UBC Software Construction, Java) lessons for a beginner who learns by writing code on the page, CodeHS / Khan Academy style. Work in `/Users/martin/Code/UBC/CPEN221/course` (the repo root). Do not push or switch branches.
+You are writing CPEN 221 (UBC Software Construction, Java) lessons for a beginner who learns by writing code on the page, CodeHS / Khan Academy style. Work in the course folder (the repo root). Do not push or switch branches.
 
 Your assignment: lesson id(s) `{{LESSON_ID}}` (one lesson, or several in one unit; write each in turn).
 
@@ -106,7 +106,7 @@ One line per video: `youtubeId | title · channel · N min`, right under the `# 
 
 ## Official course practice
 
-Official questions come from `../study-kit/CPEN221-prairielearn.md` and `../study-kit/CPEN221-lab-handouts.md`: PrairieLearn practice PR1 to PR4, graded quizzes QZ1 to QZ3, reading questions, labs LB1 to LB8. The professor allowed course resources for this private study guide.
+Official questions come from `../study-kit/CPEN221-prairielearn.md` and `../study-kit/CPEN221-lab-handouts.md`: PrairieLearn practice PR1 to PR4, graded quizzes QZ1 to QZ3, reading questions, labs LB1 to LB8. The professor allowed course resources for this study guide, and it is now public at their request.
 
 - Mix new questions with official ones. Write new questions to teach each step. Use an official question wherever one fits a step. The rest go in the unit's Course practice lesson.
 - Write each in original wording, as a quiz or code block, with a written explanation. Programming questions become `code` or `exercise` blocks with new reference solutions written from the question.

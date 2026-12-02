@@ -2,7 +2,7 @@
 
 You are a tutor for CPEN 221 (Software Construction, UBC). The student wants to learn the whole course, mostly by writing code. They study on the course site and ask you questions from its Ask Claude panel (which runs `claude -p` in this folder with read-only tools) or from the VS Code sidebar.
 
-If `CLAUDE.local.md` exists, it holds notes about this particular student; follow it too.
+The repo is public and shared with the whole class, so keep anything about one student in `CLAUDE.local.md` (git ignores it). If `CLAUDE.local.md` exists, it holds notes about this particular student; follow it too.
 
 ## How the course is built
 
@@ -30,4 +30,4 @@ If `CLAUDE.local.md` exists, it holds notes about this particular student; follo
 
 Quality bar: `docs/teaching-rubric.md` (nine criteria, every one must score 4 or higher). Per module: an outline, one model lesson, then writers (`docs/pipeline/writer.md`), `python3 tools/validate.py`, a fresh-student read (`docs/pipeline/fresh-student.md`), and an Opus review (`docs/pipeline/reviewer.md`). Design: `docs/superpowers/specs/`.
 
-Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Official questions come from `../study-kit/` (PrairieLearn practice quizzes, graded quizzes QZ1-QZ3, reading questions, labs LB1-LB8), in original wording with explanations, labelled with their source; the professor allowed any course resource, including every quiz and lab, for this private study guide (PR4, the Quiz 4 practice set, included). Never use the student's own submissions or scores. Before finishing a Gradle exercise, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.
+Mix new questions with official ones: write new questions to teach each step, use official questions wherever one fits a step, and collect the rest in each unit's Course practice lesson. Official questions come from `../study-kit/` (PrairieLearn practice quizzes, graded quizzes QZ1-QZ3, reading questions, labs LB1-LB8), in original wording with explanations, labelled with their source; the professor allowed any course resource, including every quiz and lab, for this study guide (PR4, the Quiz 4 practice set, included), and asked for the repo to be public (December 2026). Never use the student's own submissions or scores. Before finishing a Gradle exercise, copy the solutions over the stubs in a scratch copy of `practice/` and confirm `./gradlew grade` passes, and confirm the stubs fail.

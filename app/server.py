@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import webbrowser
 import xml.etree.ElementTree as ET
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -182,4 +183,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"CPEN 221 course running at http://localhost:{PORT}  (Ctrl+C to stop)")
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    webbrowser.open(f"http://localhost:{PORT}")
+    server.serve_forever()
