@@ -8,6 +8,8 @@ These are study notes written by a student and shared with the professor's permi
 
 Find your computer below, open the terminal it names, and paste the commands one block at a time.
 
+**Choosing where the course goes:** `git clone` makes a `cpen221-study-course` folder wherever your terminal currently is, which is your home folder when you first open it. To put it somewhere else, go there first: type `cd` and a space, drag the folder you want into the terminal window, and press Enter. On Windows, avoid folders that OneDrive syncs (often Desktop and Documents).
+
 ### Windows
 
 Open **PowerShell** (press Start, type `powershell`, press Enter). Paste this, and click Yes if Windows asks for permission:
@@ -18,10 +20,9 @@ winget install -e --id Python.Python.3.13 --accept-source-agreements --accept-pa
 winget install -e --id EclipseAdoptium.Temurin.25.JDK --accept-source-agreements --accept-package-agreements
 ```
 
-**Close PowerShell and open it again**, then paste:
+**Close PowerShell and open it again.** Go to the folder you want (see above), then paste:
 
 ```powershell
-cd ~
 git clone https://github.com/martinw500/cpen221-study-course.git
 cd cpen221-study-course
 python app/server.py
@@ -42,10 +43,9 @@ curl -fL -o /tmp/java25.pkg "https://api.adoptium.net/v3/installer/latest/25/ga/
 sudo installer -pkg /tmp/java25.pkg -target /
 ```
 
-Then get the course and start it:
+Go to the folder you want (see above), then get the course and start it:
 
 ```bash
-cd ~
 git clone https://github.com/martinw500/cpen221-study-course.git
 cd cpen221-study-course
 python3 app/server.py
@@ -53,11 +53,15 @@ python3 app/server.py
 
 ### Linux (Ubuntu 22.04 or newer)
 
-On another distro, install Git, Python 3.9+ and JDK 25 with its package manager, then run the last three lines.
+On another distro, install Git, Python 3.9+ and JDK 25 with its package manager, then skip to the second block.
 
 ```bash
 sudo apt update && sudo apt install -y git python3 openjdk-25-jdk
-cd ~
+```
+
+Go to the folder you want (see above), then:
+
+```bash
 git clone https://github.com/martinw500/cpen221-study-course.git
 cd cpen221-study-course
 python3 app/server.py
@@ -67,7 +71,7 @@ The course opens in your browser. If it doesn't, go to http://localhost:8221. Th
 
 ## Start it again later
 
-Open the terminal and paste the block for your computer. Leave that window open while you study, and close it when you're done.
+Open the terminal and paste the block for your computer. If you put the course somewhere other than your home folder, change the first line to that path. Leave that window open while you study, and close it when you're done.
 
 Windows:
 
