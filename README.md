@@ -1,6 +1,6 @@
 # CPEN 221 study course
 
-A self-paced course for UBC CPEN 221 (Software Construction, Java). Lessons go one small step at a time. Each step explains one idea, then you write Java code in an editor on the page and it is checked right there. Quizzes and larger Gradle exercises come too. An **Ask Claude** panel on the site answers questions about the lesson you're on.
+A self-paced course for UBC CPEN 221 (Software Construction, Java). Lessons go one small step at a time. Each step explains one idea, then you write Java code in an editor on the page and it is checked right there. Quizzes and larger Gradle exercises come too. An **Ask** panel on the site helps with questions about the lesson you're on.
 
 These are study notes written by a student and shared with the professor's permission. They are not official UBC course material. Labs, quizzes and the final ban AI, so use this to learn and do graded work on your own.
 
@@ -97,17 +97,17 @@ On a Mac you can also double-click `start.command` in the folder. To get the lat
 
 ## Optional extras
 
-- **Ask Claude panel:** needs a Claude Pro or Max plan, or an Anthropic API account. Everything else works without it. Install Claude Code, then run `claude` once **in the course folder**, log in, say yes when it asks whether to trust the folder, and type `/exit`.
+- **The Ask panel** works with any AI. If Claude Code isn't installed, its button reads **Ask an AI** and copies your question, with the lesson it's about, for you to paste into ChatGPT, Gemini, Claude.ai or any other chat. If Claude Code is installed and logged in, it reads **Ask Claude** and answers right in the panel. To use Claude Code (needs a Claude Pro or Max plan, or an Anthropic API account), install it, then run `claude` once **in the course folder**, log in, say yes when it asks whether to trust the folder, type `/exit`, and restart the course.
   - Mac / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
-  - Windows: `irm https://claude.ai/install.ps1 | iex`
+  - Windows: `winget install Anthropic.ClaudeCode`
 - **VS Code:** every exercise has an editor on the page. The "Open in VS Code" links are there if you prefer it.
 
 ## How to use it
 
-1. Read a step, then do its practice: write code in the editor and press **Check**, or answer the quiz. Wrong answers show a hint or a reason. All the steps are on the page, so you can jump around. Stuck? Press **Ask Claude about this**.
+1. Read a step, then do its practice: write code in the editor and press **Check**, or answer the quiz. Wrong answers show a hint or a reason. All the steps are on the page, so you can jump around. Stuck? Press **Ask Claude about this** (or **Ask AI about this**).
 2. At a Gradle exercise, write the code in the editor on the page (or click **Open in VS Code**) and save.
 3. Click **Run quick tests**. Make them green, then click **Run full grading tests**.
-4. Stuck on an exercise? **Ask Claude for a hint** sends your latest test results to the panel. The tutor is told to give hints, not to write the answer for you.
+4. Stuck on an exercise? **Ask Claude for a hint** (or **Ask AI for a hint**) sends your latest test results to the panel. The tutor is told to give hints, not to write the answer for you.
 
 Your progress is saved in your browser. The answers are in `practice/solutions/`. Look at them after a real attempt, not before.
 
