@@ -36,7 +36,9 @@ def find_java():
         pass
     cands += glob.glob("/Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java")
     cands += glob.glob("/opt/homebrew/opt/openjdk*/bin/java") + glob.glob("/usr/local/opt/openjdk*/bin/java")
-    cands += glob.glob(r"C:\Program Files\Eclipse Adoptium\*\bin\java.exe")
+    cands += glob.glob("/usr/lib/jvm/*/bin/java")  # Linux: an older default Java can hide a newly installed 25
+    cands += glob.glob(r"C:\Program Files\Eclipse Adoptium\*\bin\java.exe") + glob.glob(r"C:\Program Files\Java\*\bin\java.exe")
+    cands += glob.glob(r"C:\Program Files\Microsoft\jdk-*\bin\java.exe")
     return next((c for c in cands if c and _major(c) >= 25), None)
 
 
