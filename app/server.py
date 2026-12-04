@@ -2,6 +2,7 @@
 
 Run: python3 app/server.py   (or double-click start.command)
 """
+import functools
 import json
 import os
 import re
@@ -13,7 +14,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from runner import run_check
+from runner import find_java, run_check
 
 COURSE = Path(__file__).resolve().parent.parent
 PRACTICE = COURSE / "practice"
@@ -79,13 +80,24 @@ def parse_results(task, classes):
     return tests if found else None
 
 
+@functools.cache
+def gradle_env():
+    """Gradle 9 runs on JAVA_HOME and needs 17+. Point it at the Java 25 we found, in case JAVA_HOME names an older one."""
+    java = find_java()
+    if not java:
+        return None
+    out = subprocess.run([java, "-XshowSettings:properties", "-version"], capture_output=True, text=True, timeout=20)
+    m = re.search(r"java\.home = (.+)", out.stderr)
+    return {**os.environ, "JAVA_HOME": m[1].strip()} if m else None
+
+
 def run_tests(task, classes):
     for cls in classes:  # stale XML would hide a compile error
         (PRACTICE / "build" / "test-results" / task / f"TEST-{cls}.xml").unlink(missing_ok=True)
     cmd = ["gradlew.bat" if os.name == "nt" else "./gradlew", task, "--console=plain"]
     for cls in classes:
         cmd += ["--tests", cls]
-    proc = subprocess.run(cmd, cwd=PRACTICE, shell=os.name == "nt", capture_output=True, text=True, timeout=300)
+    proc = subprocess.run(cmd, cwd=PRACTICE, env=gradle_env(), shell=os.name == "nt", capture_output=True, text=True, timeout=300)
     tests = parse_results(task, classes)
     if tests is None:
         out = proc.stdout + proc.stderr
