@@ -109,6 +109,9 @@ On a Mac you can also double-click `start.command` in the folder. To get the lat
 3. Click **Run quick tests**. Make them green, then click **Run full grading tests**.
 4. Stuck on an exercise? **Ask Claude for a hint** (or **Ask AI for a hint**) sends your latest test results to the panel. The tutor is told to give hints, not to write the answer for you.
 
+- **Java reference** (bottom right): a cheat sheet of Java methods (Map, List, String, streams, threads...). Type in its box to filter it, e.g. `getOrDefault`.
+- **Layout:** **Ask Claude** and **Java reference** open beside the lesson, one at a time, and the lesson moves over to make room. Drag a panel's left edge to make it wider or narrower (double-click the edge to reset). The **‹** button next to the course name, or the `[` key, hides the lesson list; **☰ Lessons** brings it back. Modules and units fold up on their own and stay the way you left them. `/` jumps to search, and a lesson reopens where you left it.
+
 Your progress is saved in your browser. The answers are in `practice/solutions/`. Look at them after a real attempt, not before.
 
 ### If the Ask Claude panel doesn't work
