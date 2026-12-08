@@ -127,4 +127,4 @@ The panel can read the lessons and your practice files but can't edit anything. 
 - `app/`: the site and its small Python server.
 - `lessons/`: lesson text, in Markdown.
 - `practice/`: the Java exercises and tests (a Gradle project). Answers are in `practice/solutions/`.
-- `PROGRESS.md`: where Claude writes down ideas you keep missing.
+- `PROGRESS.md` and `CLAUDE.local.md`: where the tutor writes down ideas you keep missing and how you learn. They stay on your computer (not in git). The Ask panel can change these two files and nothing else.

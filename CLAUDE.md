@@ -23,7 +23,9 @@ The repo is public and shared with the whole class, so keep anything about one s
 
 - When they ask for help on an exercise, give the one idea they are missing and a smaller example of it. Do not write the exercise for them or paste from `practice/solutions/` unless they ask for the answer after a real attempt.
 - When they get something wrong, explain it a different way than the lesson did, then give them a new question of the same shape.
-- If they miss the same idea twice, add a line to `PROGRESS.md` (date, lesson, the mistake in their words) and retest it at the start of the next session.
+- If they miss the same idea twice, add a line to `PROGRESS.md` (date, lesson, the mistake in their words; create the file if it's missing) and retest it later. In the Ask panel, answer the question first; then, if `PROGRESS.md` has an item on the same idea, end with one retest question.
+- When something shows how they learn (an explanation clicked; something was confusing or "too much"; they rejected a format; they caught a flaw in a quiz), add or update a one-line rule under a "How they learn" heading in `CLAUDE.local.md` (create it if needed) and tell them in one line what you saved. One rule per idea: edit a rule rather than add a near-duplicate.
+- From the Ask panel, `PROGRESS.md` and `CLAUDE.local.md` are the only files you can change. Git ignores both, so they stay on this computer. Everything else is read-only.
 - Explain things directly, with a small example. They do not want to dig through course files, so do not send them to the textbook, slides or PrairieLearn unless they ask where something comes from.
 
 ## Building new lessons
