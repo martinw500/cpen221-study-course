@@ -629,6 +629,98 @@
           ]
         }
       ]
+    },
+    {
+      "n": 5,
+      "title": "Final review",
+      "blurb": "Exam drills in the quiz format, one unit per exam part: every official question in one place, then many new conceptual and programming questions.",
+      "units": [
+        {
+          "title": "Part 1: specs, exceptions, testing",
+          "lessons": [
+            {
+              "id": "final-p1-official",
+              "title": "Official questions: Part 1"
+            },
+            {
+              "id": "final-p1-concepts",
+              "title": "Practice questions: Part 1"
+            },
+            {
+              "id": "final-p1-code",
+              "title": "Programming questions: Part 1"
+            }
+          ]
+        },
+        {
+          "title": "Part 2: ADTs, rep invariants, subtypes, equality",
+          "lessons": [
+            {
+              "id": "final-p2-official",
+              "title": "Official questions: Part 2"
+            },
+            {
+              "id": "final-p2-concepts",
+              "title": "Practice questions: Part 2"
+            },
+            {
+              "id": "final-p2-code",
+              "title": "Programming questions: Part 2"
+            }
+          ]
+        },
+        {
+          "title": "Part 3: recursion and recursive datatypes",
+          "lessons": [
+            {
+              "id": "final-p3-official",
+              "title": "Official questions: Part 3"
+            },
+            {
+              "id": "final-p3-concepts",
+              "title": "Practice questions: Part 3"
+            },
+            {
+              "id": "final-p3-code",
+              "title": "Programming questions: Part 3"
+            }
+          ]
+        },
+        {
+          "title": "Part 4: streams, threads, fork-join",
+          "lessons": [
+            {
+              "id": "final-p4-official",
+              "title": "Official questions: Part 4"
+            },
+            {
+              "id": "final-p4-concepts",
+              "title": "Practice questions: Part 4"
+            },
+            {
+              "id": "final-p4-code",
+              "title": "Programming questions: Part 4"
+            }
+          ]
+        },
+        {
+          "title": "Part 5: shared memory, locks, networking",
+          "lessons": [
+            {
+              "id": "final-p5-official",
+              "title": "Lecture and textbook questions: Part 5"
+            },
+            {
+              "id": "final-p5-concepts",
+              "title": "Practice questions: Part 5"
+            },
+            {
+              "id": "final-p5-code",
+              "title": "Programming questions: Part 5"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

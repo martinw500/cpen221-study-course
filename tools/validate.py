@@ -230,7 +230,7 @@ def main(argv=None):
             print(f"{i}: -: lesson file not found")
             bad += 1
             continue
-        shape = not (i.endswith("-practice") or unit == "Module review")
+        shape = not (i.endswith("-practice") or unit == "Module review" or i.startswith("final-"))
         for p in validate_file(path, stepped, a.pl_file, not a.no_net, not a.no_gradle, shape):
             print(f"{i}: {p}")
             bad += 1
