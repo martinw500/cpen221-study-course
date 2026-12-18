@@ -30,7 +30,7 @@ out.println("hello"); out.flush();
 String reply = in.readLine();       // waits until a line arrives
 ```
 
-- `accept()` and `readLine()` **block**: they wait until something happens.
+- `accept()` and `readLine()` **block**: they wait until something happens. `readLine()` waits for a whole line: if the other side sent `GET a` with no `'\n'`, it keeps waiting.
 - Always `flush()` after writing. Without it the line can sit in a buffer, and then client and server both wait forever.
 - `readLine()` returns `null` when the other side closed the connection.
 
@@ -59,7 +59,7 @@ while (true) {
 }
 ```
 
-This helps even on one core, because a client thread mostly waits on the network. But now the client threads **share the server's objects**, so shared data (a hit counter, a map of users) needs the Part 5 tools: one lock or a thread-safe type.
+This helps even on one core, because a client thread mostly waits on the network. With 3 clients connected the server has **4** threads: one per client plus the main thread looping on `accept()`. But now the client threads **share the server's objects**, so shared data (a hit counter, a map of users) needs the Part 5 tools: one lock or a thread-safe type.
 
 ```quiz
 A blocking server takes 40 ms per request. At most how many requests can it answer per second?
@@ -89,7 +89,8 @@ When a reply never comes, the client **cannot tell** whether the request was los
 
 - Read-only requests (like `GET`) can be retried freely.
 - An **idempotent** operation gives the same result when repeated: "set balance to 50" is idempotent, "add 10" is not (retrying could add 20).
-- For non-idempotent operations, the client makes a **unique request id** once and reuses it on every retry; the server remembers ids it has handled and answers a repeat without doing the work again.
+- For non-idempotent operations, the client makes a **unique request id** (an **idempotency key**) once and reuses it on every retry; the server remembers ids it has handled and answers a repeat without doing the work again.
+- On the web: `GET` and `HEAD` only read, `PUT` (store this value here) and `DELETE` are idempotent, so all four may be retried. `POST` is not; it needs an idempotency key.
 
 ```quiz
 Which requests are safe to simply retry after a timeout?

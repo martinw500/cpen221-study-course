@@ -21,6 +21,7 @@ t.join();
 - `join()` waits for the thread to finish. After it returns you can safely read what the thread wrote. `join()` throws `InterruptedException`, so the method needs `throws InterruptedException` (or a `try`/`catch`).
 - Not this: `t.run()`. That makes **no** new thread; the current thread just calls the method itself, like any method call.
 - To use several threads: start them **all**, then join them **all**. Start one, join it, start the next is no faster than one thread.
+- Two ways to give a thread its job: `class Job implements Runnable` then `new Thread(new Job()).start()` (**do this**, preferred: a class can extend only one class, so implementing `Runnable` keeps that one choice free), or `class Job extends Thread` then `new Job().start()`. Either way you call `start()`.
 
 ```quiz
 `SumThread` adds up `arr[lo..hi)` into its field `ans` when it runs. What is wrong with this?
@@ -113,8 +114,8 @@ root.run();          // then read root.ans
 
 - The line to memorize: **`left.start(); right.run(); left.join();`** then combine. The current thread does the right half itself, so each split makes only one new thread.
 - `left.start(); left.join(); right.run();` is correct but slow (no overlap). Reading `left.ans` before `left.join()` is a bug.
-- The halves are `[lo, mid)` and `[mid, hi)`; loop with `i < hi`, never `i <= hi`.
-- Other problems, same shape: change only the base case and the combine. "Any element matches": base sets `ans = true` when it finds one, combine with `||`. "All match": combine with `&&`. Count: `+`. Max: `Math.max`.
+- The halves are `[lo, mid)` and `[mid, hi)`; loop with `i < hi`, never `i <= hi`. Any `mid` strictly between `lo` and `hi` is correct, even `lo + (hi - lo) / 3` (uneven, still right). Not this: `mid = hi / 2` (when `lo > 0` it can land at or below `lo`: for `[3000, 6000)` it gives `mid = 3000`, so `right` is the same range again and the recursion never ends) or `right` starting at `mid + 1` (skips `arr[mid]`).
+- Other problems, same shape: change only the base case and the combine. "Any element matches": base does `if (arr[i] == x) ans = true;`, combine with `||`. Not this: `ans = (arr[i] == x);` in the loop, which overwrites earlier hits, so only the last element counts. "All match": combine with `&&`. Count: `+`. Max: `Math.max`.
 
 The real library version (`ForkJoinPool`) runs many cheap **tasks** on a few threads:
 

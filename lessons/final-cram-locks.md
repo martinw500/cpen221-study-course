@@ -53,6 +53,8 @@ The rules the quiz tests:
 - **Every** access to the shared data needs the same lock, **reads included**. A synchronized `deposit` with an unsynchronized `getBalance` can still read a value halfway through a change.
 - Locks are **re-entrant**: a thread holding a lock can take it again, so one synchronized method can call another on the same object.
 - Re-checking the value, reordering lines, or a home-made `boolean busy` flag does **not** fix a race. Only a lock (or an atomic call) does.
+- Lock `this` (what `synchronized` methods do) or a private `final Object lk = new Object();`? Both are correct if every access uses it. Locking `this` is the lecture's idiomatic choice: a client can write `synchronized (acct) { ... }` around two calls and they become one step. With a private lock, that client block excludes nothing.
+- A hash table can use **one lock per bucket**: operations on different buckets run at the same time; operations on the same bucket wait for each other.
 
 ```quiz
 `Counter` has `public synchronized void inc() { n++; }` and `public int get() { return n; }`. Two threads call `inc()` on the same counter while a third calls `get()`. Which statements are true?
@@ -82,6 +84,8 @@ Two separate problems:
 | `AtomicInteger` (`incrementAndGet()`) | yes | yes, for one value | counters |
 | `synchronized` | yes | yes, any group of steps | several values that change together |
 
+Two `volatile` (or two `Atomic`) fields that must agree, like `version` and `predictions`, are **not** safe: a reader can look between the two writes and see one new, one old. Guard both with one lock, or put both in one immutable object behind a single `volatile` field.
+
 ```quiz
 A field is `volatile int hits;` and many threads run `hits++`. Is that thread-safe?
 - [ ] Yes, `volatile` makes it safe
@@ -106,11 +110,13 @@ else map.put(word, map.get(word) + 1);
 
 A plain `HashMap` or `ArrayList` shared between threads with no lock can lose elements or even throw from inside its own methods.
 
+A thread-safe container protects only its own operations, not the objects stored in it. With `ConcurrentHashMap<String, ArrayList<Integer>> m`, two threads running `m.get(k).add(7)` race: the `get` is safe, but `add` is a plain `ArrayList` call.
+
 ```quiz
 `ConcurrentHashMap<String, Integer> m`. Two threads both run `if (m.get(k) == null) m.put(k, 0); m.put(k, m.get(k) + 1);` once, with `k` missing at the start. What can `m.get(k)` end up as?
 - [x] 2
 - [x] 1
-- [ ] 0 :: Each thread does at least one `put(k, ... + 1)` after `k` exists, so the value is at least 1.
+- [ ] 0 :: Each thread's last write is `put(k, m.get(k) + 1)`, and by then `k` holds at least 0, so the last write anyone makes is at least 1.
 > The thread-safe map makes each `get` and `put` atomic, but the gap between them is not protected. Both threads can read 0 and both write 1 (a lost update). Fix: `m.merge(k, 1, Integer::sum)`.
 ```
 

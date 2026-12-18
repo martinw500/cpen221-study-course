@@ -59,7 +59,7 @@ List<String> top = players.stream()  // source
 - **Intermediate** operations (`filter`, `map`, `sorted`, `distinct`, `limit`, `flatMap`) each return a new stream.
 - The **terminal** operation (`toList`, `collect`, `count`, `forEach`, `reduce`, `sum`, `max`, `findFirst`, `anyMatch`) ends the pipeline. A stream can be used once; after the terminal operation you need a new `.stream()`.
 - Each lambda gets whatever the step before it produced. After `.map(Player::getName)` the elements are `String`s, so a later `p.getGoals()` does not compile.
-- **Lazy:** nothing runs until the terminal operation. Each element goes through all steps before the next element starts, and `findFirst` / `limit` can stop early.
+- **Lazy:** nothing runs until the terminal operation. Each element goes through all steps before the next element starts, and `findFirst` / `limit` can stop early. The exception is `sorted`: it has to collect every element before it can pass the smallest one on.
 - Order matters: `.filter(f).limit(2)` (first 2 that pass) is not `.limit(2).filter(f)` (of the first 2, the ones that pass).
 
 ```quiz
@@ -79,9 +79,10 @@ hint: Streams are lazy: elements go one at a time, and findFirst stops as soon a
 ## Numbers, Optional, reduce
 
 - A `Stream<Integer>` has no `sum()`. Use `mapToInt(Player::getGoals).sum()`. The sum of nothing is `0`.
-- `max(comparator)`, `min`, `findFirst`, and `reduce(f)` without a start value return an **`Optional`**: a box holding one value or nothing (for an empty stream). Open it with `orElse(fallback)`. A bare `get()` on an empty one throws.
+- `max(comparator)`, `min`, `findFirst`, and `reduce(f)` without a start value return an **`Optional`**: a box holding one value or nothing (for an empty stream). Open it with `orElse(fallback)`. A bare `get()` on an empty one throws. So `int r = nums.stream().reduce((a, b) -> a + b);` does **not** compile: it gives an `Optional<Integer>`, not an `int`.
 - `IntStream.average()` returns `OptionalDouble`, `IntStream.max()` returns `OptionalInt`.
 - `reduce(identity, (a, b) -> ...)`: `a` is the result so far, `b` is the next element, `identity` is the start and the answer for an empty stream (`0` for `+`, `1` for `*`). The function should be associative (grouping does not matter): `+`, `*`, `max` yes; `-` and `/` no.
+- Ties: `max(cmp)` keeps the **first** of the tied elements. With `reduce((a, b) -> b.getGoals() >= a.getGoals() ? b : a)`, `>=` keeps the **last** tied one (it switches to `b` on a tie); `>` would keep the first.
 
 ```quiz
 `players` is empty. What does each line give?
@@ -130,7 +131,7 @@ Each `Order` has `List<String> getItems()`. Which gives every item from every or
 
 ## The quiz's programming question
 
-Quiz 4 has one workspace question where **every method must be a single stream pipeline** (the grader checks your file for loops). Recipe for each method:
+Quiz 4 has one workspace question where **every method must be a single stream pipeline**: no loops and no local variables, just one `return` statement per method. A checker flags rule breaks after the quiz and they are checked by hand, and you get a limited number of Save & Grade attempts. Recipe for each method:
 
 1. What comes out? A list → end with `.toList()`. A number → `mapToInt(...).sum()` / `count()`. A "best one" → `max(cmp)` then `orElse`/`map`. A map → `collect(groupingBy(...))`. Yes/no → `anyMatch` / `allMatch`.
 2. Work backwards: which `filter` and `map` steps get the elements into that shape?
