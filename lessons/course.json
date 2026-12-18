@@ -721,6 +721,43 @@
           ]
         }
       ]
+    },
+    {
+      "n": 6,
+      "title": "Cram: Quiz 4 + Part 5",
+      "blurb": "Half a day: four short pages with only what the quiz tests, then a drill plan through the practice questions, most useful first.",
+      "units": [
+        {
+          "title": "Learn it fast (about 90 min)",
+          "lessons": [
+            {
+              "id": "final-cram-streams",
+              "title": "Cram 1: lambdas and streams"
+            },
+            {
+              "id": "final-cram-threads",
+              "title": "Cram 2: threads and fork-join"
+            },
+            {
+              "id": "final-cram-locks",
+              "title": "Cram 3: races, locks and visibility"
+            },
+            {
+              "id": "final-cram-network",
+              "title": "Cram 4: networking"
+            }
+          ]
+        },
+        {
+          "title": "Drill",
+          "lessons": [
+            {
+              "id": "final-cram-drill",
+              "title": "Drill plan: what to practise, in order"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
