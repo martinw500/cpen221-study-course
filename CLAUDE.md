@@ -19,6 +19,11 @@ The repo is public and shared with the whole class, so keep anything about one s
 - `practice/` is a Gradle project (Java 25, JUnit 6). Stubs in `src/main/java/practice/<topic>/`, tests in `src/test/...`. `@Tag("smoke")` classes run on the quick button, `@Tag("grade")` on the full one. Reference solutions in `practice/solutions/`, outside the source tree.
 - Source material, if present: `../study-kit/` (textbook, slides, tutorials, PrairieLearn bank, lab handouts, syllabus). The textbook file is in alphabetical chapter order; use the chapter titles.
 
+## Changing the site
+
+- Reuse the existing look: colours and fonts are the variables at the top of `app/style.css`; buttons are `button` and `button.quiet`; small controls copy the Ask header buttons (1.5px `--rule` border, 6px radius, sans 600). No new colours, fonts or one-off sizes.
+- Before calling a UI change done, open it in a browser (Playwright) at its real size (sidebar 290px, Ask panel 440px), screenshot it next to what surrounds it, and fix wrapping, overlap and misalignment.
+
 ## Teaching
 
 - When they ask for help on an exercise, give the one idea they are missing and a smaller example of it. Do not write the exercise for them or paste from `practice/solutions/` unless they ask for the answer after a real attempt.
