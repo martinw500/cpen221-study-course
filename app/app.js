@@ -98,16 +98,39 @@ async function renderLesson(id) {
     <nav class="pager">${prev ? `<a href="#/${prev.id}">Back: ${esc(prev.title)}</a>` : "<span></span>"}
     ${next ? `<a href="#/${next.id}">Next: ${esc(next.title)}</a>` : `<a href="#/">All modules</a>`}</nav></article>`;
   $(".markrow [data-mark]").onclick = e => { toggleDone([id]); e.target.textContent = state.skip[id] ? "Unmark done" : "Mark lesson done"; };
-  document.querySelectorAll(".quiz").forEach(el => mountQuiz(el, quizzes[el.dataset.i], `${id}:q${el.dataset.i}`));
-  document.querySelectorAll(".ex").forEach(el => mountExercise(el, exercises[el.dataset.i], `${id}:e${el.dataset.i}`, lesson));
-  document.querySelectorAll(".codeblock").forEach(el => mountCode(el, codes[el.dataset.i], `${id}:c${el.dataset.i}`));
-  document.querySelectorAll(".quiz, .ex, .codeblock").forEach(el => addFlag(el, `${id}:${el.className[0]}${el.dataset.i}`));
+  const keys = blockKeys(id, quizzes, exercises, codes);
+  document.querySelectorAll(".quiz").forEach(el => mountQuiz(el, quizzes[el.dataset.i], keys.q[el.dataset.i]));
+  document.querySelectorAll(".ex").forEach(el => mountExercise(el, exercises[el.dataset.i], keys.e[el.dataset.i], lesson));
+  document.querySelectorAll(".codeblock").forEach(el => mountCode(el, codes[el.dataset.i], keys.c[el.dataset.i]));
+  document.querySelectorAll(".quiz, .ex, .codeblock").forEach(el => addFlag(el, keys[el.className[0]][el.dataset.i]));
   document.querySelectorAll("pre code").forEach(c => hljs.highlightElement(c));
   state.seen[id] = true; save();
   renderToc(id);
   window.scrollTo(0, +localStorage.getItem("pos:" + id) || $("#main").offsetTop); $("#main").focus({ preventScroll: true });
   document.querySelectorAll("#main textarea").forEach(grow);
   addCopyButtons($("#main"));
+}
+
+// Saved work (ticks, flags, typed code, proofs) is keyed by the block's own words, not its position, so adding a
+// block to a lesson never moves your work onto a different block. Old position keys ("m2-adt-2:q3") move over once.
+const hashKey = t => { let x = 5381; for (const ch of t.trim()) x = (Math.imul(x, 33) ^ ch.charCodeAt(0)) >>> 0; return x.toString(36); };
+function blockKeys(id, quizzes, exercises, codes) {
+  const make = (list, kind, text) => {
+    const seen = {};
+    return list.map(b => { let k = `${id}:${kind}-${hashKey(text(b))}`; seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? `${k}-${seen[k]}` : k; });
+  };
+  const keys = { q: make(quizzes, "q", q => q.q), e: make(exercises, "e", e => e.title || JSON.stringify(e)), c: make(codes, "c", b => b.title || b.prompt) };
+  let moved = false;
+  for (const kind of ["q", "e", "c"]) keys[kind].forEach((k, i) => {
+    const old = `${id}:${kind}${i}`;
+    for (const box of [state.quiz, state.ex, state.flag]) if (box && old in box) { if (!(k in box)) box[k] = box[old]; delete box[old]; moved = true; }
+    try {
+      const v = localStorage.getItem("code:" + old);
+      if (v !== null) { if (localStorage.getItem("code:" + k) === null) localStorage.setItem("code:" + k, v); localStorage.removeItem("code:" + old); }
+    } catch {}
+  });
+  if (moved) save();
+  return keys;
 }
 
 // A "Flag for later" button next to the block's other buttons.
@@ -536,15 +559,27 @@ document.addEventListener("keydown", e => {  // "/" jumps to search, "[" hides o
 const PANEL_W = { ask: 440, ref: 460 };
 const panelW = id => +localStorage.getItem(id + "-w") || PANEL_W[id];
 const panels = () => [...document.querySelectorAll("aside.panel")].reverse();  // Ask (last in the page) is at the right edge
+function keepPlace(change) {  // opening a panel or the sidebar narrows the lesson and its text reflows: keep the part you were reading where it was
+  const sheet = $("#main .sheet"), y = innerHeight / 3, s = sheet?.getBoundingClientRect();  // a third of the way down, where you are reading
+  const a = s && (document.elementFromPoint(s.left + s.width / 2, y)?.closest("#main .sheet :is(p, li, pre, tr, h2, h3), #main .sheet > *")
+    || [...sheet.children].find(e => e.getBoundingClientRect().bottom > y));
+  const r = a?.getBoundingClientRect(), frac = r && (y - r.top) / r.height;
+  change();
+  if (!a) return;
+  const n = a.getBoundingClientRect();
+  scrollBy(0, n.top + frac * n.height - y);
+}
 function layout(quiet) {  // open panels sit side by side; the lesson moves over by their total width
-  let x = 0;
-  for (const p of panels()) {
-    $(`#${p.id}-toggle`).setAttribute("aria-expanded", !p.hidden);
-    p.style.right = x + "px";
-    if (!p.hidden) x += panelW(p.id);
-  }
-  document.body.style.setProperty("--open-w", x + "px");
-  if (!quiet) dispatchEvent(new Event("resize"));
+  keepPlace(() => {
+    let x = 0;
+    for (const p of panels()) {
+      $(`#${p.id}-toggle`).setAttribute("aria-expanded", !p.hidden);
+      p.style.right = x + "px";
+      if (!p.hidden) x += panelW(p.id);
+    }
+    document.body.style.setProperty("--open-w", x + "px");
+    if (!quiet) dispatchEvent(new Event("resize"));  // editors and pictures redraw at the new width before the page is put back
+  });
 }
 function showPanel(id, on) { $("#" + id).hidden = !on; layout(); }
 for (const p of document.querySelectorAll("aside.panel")) {
@@ -566,10 +601,8 @@ for (const p of document.querySelectorAll("aside.panel")) {
 
 // The lesson list hides with its ‹ button or the [ key, and stays hidden until you bring it back.
 function setSide(show) {
-  document.body.classList.toggle("side-hidden", !show);
-  $("#side-show").hidden = show;
   localStorage.setItem("side-hidden", show ? "" : "1");
-  dispatchEvent(new Event("resize"));
+  keepPlace(() => { document.body.classList.toggle("side-hidden", !show); $("#side-show").hidden = show; dispatchEvent(new Event("resize")); });
 }
 setSide(!localStorage.getItem("side-hidden"));
 $("#side-hide").onclick = () => { setSide(false); $("#side-show").focus(); };
